@@ -1,0 +1,157 @@
+------- Day20. Các phương thức làm việc với mảng ---------
+- Cách khai báo mảng
+const students = [] -> khai báo mảng students
+-> tương tự như sử dụng new Array.
+- Và một mảng (array) sẽ kế thừa Array.prototype
+
+biến arr thay cho students
+
+Các phương thức trong Array.prototype
+
+1. phương thức at() -> truy cập phần tử của mảng theo index, hỗ trợ index âm (-1 là cuối, ...) => phần tử tương ứng index
+arr.at(numbers) -> từ mảng arr gọi đến phương thức at() và truyền vào 1 số có thể truyền số ấm
+tham số truyền vào là index của arr
+-> trả về giá trị bên trong arr tại vị trí index được truyền vào
+-> nếu truyền số dương -> thì mảng từ đầu đến cuối, truyền số âm thì mảng từ cuối đến đầu
+
+2. Phương thức concat(): nối mảng, => mảng mới chứa toàn bộ các phần từ của các mảng
+- arr1.concat(arr2, arr3,...) => mảng mới chứa toàn bộ các phần tử của các mảng arr1, arr2, arr3,...
+
+3. Phương thức slice(start, end) => trả về mảng mới đã được cắt ra từ mảng ban đầu chứa các phân từ từ start -> end
+truyền vào 2 tham số start: điểm bắt đầu được cắt, và end điểm cuối cùng được cắt
+ví dụ arr.slice(1, 3) => trả về mảng mới có phần từ từ index 1 đến index 3 của mảng ban đầu.
+
+4. Phương thức push("pram",...) -> thêm phần tử "pram",... vào cuối mảng => trả về độ dài mới của mảng
+
+5. Phương thức pop() -> xóa phần tử cuối mảng => trả về phần tử đó
+
+6. Phương thức unshift("pram",...) -> thêm 1 hoặc nhiều phần từ "pram",... vào đẩu mảng => trả về độ dài mới của mảng
+
+7. Phương thức shift() -> Xóa phần tử đầu mảng => trả về phần tử đó
+
+8. Phương thức splice(start, delecount, insert) -> xóa phần tử ở vị trí bất kỳ, chèn phần tử ở vị trí bất kỳ
+
+9. Phương thức indexOf("phần từ trong mảng") -> kiểm tra xem 1 phần từ index là bao nhiêu => trả về index của phần tử
+-> nếu không tìm thấy sẽ trả về -1
+
+10. Phương thức include("value") -> kiểm tra 1 phần tử có tồn tại hay không
+=> trả về true nếu có tồn tại value trong mảng arr, ngược lại trả về false
+
+11. Phương thức forEach() -> nhận vào 1 hàm
+-> lặp qua từng phần tử của array -> mỗi lần lặp qua sẽ gọi lại đối số (là hàm được truyền vào)
+-> khi gọi lại sẽ truyền lại 1 số giá trị
+array.forEach(function(element, index, array) { ... }, thisValue)
+(*element : phần từ lặp qua, index tương ứng của lần lặp, chính array gốc)
+-> dùng để duyệt qua mảng 
+-> Sử dụng để lấy ra phần tử để tương tác
+-> chỉ dùng để lặp và không trả về giá trị (không return)
+
+------------ DAY 21 -----------------
+
+12. Phương thức map()
+array.map(function(element, index, array) { ... })
+-> giống hết forEach() -> những trả về một cái new Array
+-> Tạo ra 1 mảng mới với phần tử được ánh xạ từ mảng cũ
+
+13. Phương thức join() -> array.join("param") -> trả về một chuỗi nối các phần từ của mảng
+param đại diện cho ký tự ngăn cách, mặc định không truyền là dấu ,
+
+14. Phương thức reduce() (giảm) 
+-> đầu vào là 1 mảng -> có thể trả về bất cứ giá trị gì
+
+arr.reduce(callbackFunction (accumulator, currentValue, currentIndex, array) {
+    ... // trả về giá trị tích lũy
+}, initialValue)
+ + accumulator: Giá trị tích lũy được trả lại từ lần gọi hàm trước. Trong lần gọi đầu tiên, nếu initialValue được
+ cung cấp, accumulator sẽ bằng initialValue, nếu không sẽ bằng phần từ đầu tiền của mảng.
+ + currentValue: Giá trị của phần từ hiện tại đang được xử lý trong mảng
+ + currentIndex (tùy chọn): Index của phần tử hiện tại đang được xử lý. Nếu initialValue được cung cấp,
+ duyệt từ index 0, nếu không, duyệt từ index 1.
+ + array (tùy chọn): mảng hiện tại và reduce đang áp dụng
+ + initialValue (tùy chọn): Giá trị khởi tạo ban đầu cho accumulator. Nếu không cung cấp, accumulator sẽ nhận
+ giá trị của phần tử đầu tiền trong mảng, và duyệt mảng bắt đầu từ phần từ thứ hai (index 1)
+-> Khi cần sử dụng 1 mảng và tính toán (hoặc xử lý logic)  tất cả phần tử trong mảng và thu về 1 giá trị cuối cùng
+
+15. Phương thức lastIndexOf() -> giống indexOf() nhưng tìm kiếm từ cuối về đâu
+
+16. phương thức reverse() -> đảo ngược mảng hiện tại, sửa vào mảng gốc
+
+17. Phương thức toString() -> chuyển đổi mảng thành chuỗi các giá trị, cách nhau bằng dấu phẩy.
+
+18. Phương thức find(callbackFunction(element, index, array) {...}, thisValue) -> tìm phần tử đầu tiên trong mảng thỏa mãn một hàm kiểm tra nhất định.
+Trả về phần tử đó. Nếu không tìm thấy phần tử trả về undefined. 
+
+19. Phương thức findLast(callbackFunction(element, index, array) {...}, thisValue) -> giống phương thức find nhưng tìm từ cuối về đầu mảng
+
+20. Phương thức findIndex(callbackFunction(element, index, array) {...}, thisValue) -> tìm 1 phần tử trong mảng thỏa mãn
+một hàm điều kiện và trả về index của phần tử đó. Nếu không có trả về -1.
+
+21. Phương thức findLastIndex(callbackFunction(element, index, array) {...}, thisValue) -> Giống phương thức findIndex
+nhưng tìm từ cuối mảng về đầu mảng.
+
+22. Phương thức filter(callbackFunction(element, index, array) {...}, thisValue) -> trả về 1 mảng mới bên trong chứa 
+tất cả các phần từ thỏa mãn điều kiện hàm. Tương tự như find nhưng trả về mảng tất cả các phần từ thỏa mãn.
+Nếu không có phần từ thỏa mãn -> trả về mảng rỗng.
+-> luôn trả về mảng mới
+
+23. Phương thức sort(compareFunction(a, b)) -> dùng để sắp xếp các phần tử trong mang theo trình tự nhất định.
+- Nhận 1 hàm làm tham số (không bắt buộc)
+- Nếu không truyền tham số -> mặc định sẽ chuyển phần tử trong mảng sang chuỗi rồi thực hiện sắp xếp theo thứ tự trong từ điển
+- Nếu truyền thêm tham số là hàm sắp xếp -> trong quá trình sắp xếp sẽ gọi lại hàm và trả về 2 giá trị cần sắp xếp
+-> sửa thẳng vào mảng gốc
+
+Các cách sao chép mảng
+
+- Sử dụng phương thức slice() -> original.slice(): từ mảng gốc gọi tới phương thức slice() không truyền tham số
+
+- Sử dụng Object.assign([], original): Sử dụng Object.assign truyền vào 2 tham số, tham số đầu tiên là mảng rỗng, tham số thứ 2 là mảng gốc
+
+- Sử dụng phương thức concat(): [].concat(original)
+
+- Sử dụng phương thức Array.from(): Gọi Array.from(original)
+
+-> Tất cả phương thức trên đều là sao chép nông
+
+- Sao chép sâu: sử dụng hàm structuredClone(original).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,84 @@
+Buổi 15: Tìm hiểu về Truthy và Falsy, Block Scope, Kiểu dữ liệu trong JS
+1. Truthy và Falsy
+Falsy Values
+Các giá trị được đánh giá là false khi chuyển đổi sang kiểu boolean:
+• false - Giá trị boolean false • 0, -0, 0n - Số không (bao gồm BigInt số không) • "" - Chuỗi rỗng • null - Giá trị null • undefined - Giá trị undefined • NaN - Not a Number • document.all - Trường hợp đặc biệt, ít được sử dụng
+Truthy Values
+Các giá trị không phải falsy, được đánh giá là true trong ngữ cảnh boolean:
+• Các số khác 0 - Ví dụ: 1, -1, 3.14 • Chuỗi không rỗng - Ví dụ: "hello", "0", "false" • Các đối tượng - Bao gồm {} và [] • Các hàm - Function objects • Infinity và -Infinity - Giá trị vô cực
+2. Block Scope (Phạm vi)
+Các loại Scope
+var và function
+• Global scope - Phạm vi toàn cục • Function scope - Phạm vi hàm
+let và const
+• Global scope - Phạm vi toàn cục • Function scope - Phạm vi hàm • Block scope - Phạm vi khối (trong cặp ngoặc {})
+Quy tắc truy cập
+• Phạm vi rộng hơn → không truy cập được phạm vi nhỏ hơn • Phạm vi nhỏ hơn → luôn truy cập được biến ở phạm vi lớn hơn
+3. Kiểu dữ liệu trong JavaScript
+String
+• Mô tả: Biểu diễn chuỗi ký tự • Cú pháp:
+Dấu nháy đơn: '...'
+Dấu nháy kép: "..."
+Backtick: `...` (template literals)
+Number
+• Mô tả: Đại diện cho cả số nguyên và số thực • Bao gồm: Infinity, -Infinity, và NaN • Lưu ý: NaN === NaN cho kết quả false
+BigInt
+• Mục đích: Biểu diễn số nguyên với độ chính xác cao • Giới hạn: Vượt quá giới hạn an toàn của Number (2^53 - 1) • Vấn đề với Number lớn:
+console.log(9007199254740991 + 1); // 9007199254740992 (chính xác)
+console.log(9007199254740992 + 1); // 9007199254740992 (mất chính xác)
+
+• Cách tạo:
+Thêm n vào cuối số: 12345678901234567890n
+Sử dụng BigInt(): BigInt(123)
+Boolean
+• Giá trị: Chỉ có true hoặc false • Sử dụng: Trong điều kiện và phép so sánh
+Undefined
+• Mô tả: Biến đã khai báo nhưng chưa được gán giá trị • Lưu ý: Không nên chủ động gán, JS tự trả về • Ví dụ:
+let x;
+console.log(typeof x); // "undefined"
+Null
+• Mô tả: Đại diện cho "không có giá trị" hoặc "giá trị rỗng" • Sử dụng: Khởi tạo giá trị khi chưa có ngay giá trị • Lưu ý: typeof null trả về "object" (lỗi lịch sử trong JS) • Ví dụ:
+let y = null;
+console.log(typeof y); // "object"
+
+Symbol
+• Mô tả: Giá trị duy nhất, thường dùng làm key độc nhất • Đặc điểm: Mỗi Symbol là duy nhất, ngay cả khi có cùng mô tả • Ví dụ:
+let sym = Symbol("id");
+console.log(typeof sym); // "symbol"
+
+Object
+• Mô tả: Tập hợp các cặp key-value, lưu trữ dữ liệu có cấu trúc • Key: Luôn là chuỗi (hoặc Symbol) • Bao gồm: Array, Function, Date, RegExp, v.v.
+Computed Property Names (ES6)
+• Cú pháp [key]: value:
+let key = "name";
+let obj = {
+  [key]: "John", // Key được tính từ biến key
+};
+console.log(obj.name); // "John"
+
+• Cú pháp object[key]:
+let key = "name";
+let obj = { name: "John" };
+console.log(obj[key]); // "John"
+
+• Key là Symbol:
+let sym = Symbol("id");
+let obj = { [sym]: 123 };
+console.log(obj[sym]); // 123
+
+4. Kiểm tra kiểu dữ liệu
+Sử dụng typeof
+• Cú pháp:
+typeof operand
+typeof(operand) • Kết quả: Chuỗi mô tả kiểu dữ liệu • Trường hợp đặc biệt:
+typeof NaN → "number"
+typeof [] → "object"
+Kiểm tra NaN
+isNaN()
+• Hoạt động: Ép kiểu giá trị đầu vào sang Number trước khi kiểm tra • Kết quả: true nếu giá trị sau khi ép kiểu là NaN
+Number.isNaN()
+• Hoạt động: Không ép kiểu giá trị đầu vào • Kết quả: true chỉ khi giá trị chính xác là NaN
+value !== value
+• Nguyên lý: Dựa trên đặc điểm độc đáo của NaN • NaN: Giá trị duy nhất không bằng chính nó • Kết quả: true nếu value là NaN
+Các kiểm tra khác
+• Kiểm tra object: value !== null && typeof value === "object" • Kiểm tra null: value === null • Kiểm tra array: Array.isArray(value)

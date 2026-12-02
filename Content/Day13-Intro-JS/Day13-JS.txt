@@ -1,0 +1,389 @@
+** Day 13 Làm quen JavaScript, toán tử, hàm và hosting **
+
+1. JavaScript là gì?
+ - Ngôn ngữ lập trình
+ - Làm được những gì?
+   + Tạo được ứng dụng web
+   + Tạo được ứng dụng ios android
+   + Tạo được desktop app
+ - Hạn chế của JavaScript
+   + Định kiểu yếu
+   + Quản lý bất đồng bộ phức tạp
+   + Không nhất quán giữa các trình duyệt
+   + Hiệu suất và quản lý bộ nhớ
+   
+
+1. Định nghĩa JavaScript
+Ngôn ngữ lập trình bậc cao, thông dịch
+Được hỗ trợ đầy đủ trên hầu hết các trình duyệt web hiện đại
+Ngôn ngữ lập trình đa paradigm:
+Hỗ trợ lập trình hướng đối tượng
+Hỗ trợ lập trình hướng sự kiện
+Hỗ trợ lập trình hàm
+2. Đặc điểm cơ bản của JavaScript
+Là ngôn ngữ thông dịch
+Thực thi trực tiếp, từng dòng một
+Không cần biên dịch thành mã máy trước khi chạy
+Ngôn ngữ kịch bản phía client
+Ban đầu được thiết kế để chạy trên trình duyệt
+Cho phép tương tác động với trang web mà không cần tải lại trang
+Ngôn ngữ động (Dynamic)
+Kiểu dữ liệu của biến được xác định trong quá trình chạy
+Không cần khai báo kiểu dữ liệu khi định nghĩa biến
+Phân biệt chữ hoa-chữ thường (case sensitive)
+3. Điểm mạnh của JavaScript
+Tính phổ biến
+Ngôn ngữ lập trình phổ biến nhất thế giới
+Được hỗ trợ bởi tất cả trình duyệt
+Linh hoạt
+Có thể sử dụng trong nhiều tình huống
+Chạy trên nhiều nền tảng khác nhau
+Cộng đồng lớn
+Có cộng đồng và nguồn tài nguyên lớn
+Hệ sinh thái phong phú
+Có nhiều thư viện, framework và công cụ hỗ trợ
+4. Hạn chế của JavaScript
+Định kiểu yếu
+Là ngôn ngữ động nên lỗi kiểu dữ liệu thường chỉ phát hiện khi chạy
+Không phải lúc biên dịch
+Quản lý bất đồng bộ phức tạp
+Phương pháp callback truyền thống tạo ra mã lồng nhau khó đọc (callback hell)
+Dù có Promise và async/await nhưng việc xử lý bất đồng bộ vẫn phức tạp
+Không nhất quán giữa các trình duyệt
+Việc có thể hoạt động trên các trình duyệt khác nhau
+Gây khó khăn cho việc phát triển ứng dụng đa nền tảng/trình duyệt
+Hiệu suất và quản lý bộ nhớ
+Là ngôn ngữ thông dịch nên thường chậm hơn các ngôn ngữ biên dịch như C++ hay Java
+Có thể gặp vấn đề rò rỉ bộ nhớ nếu không quản lý tốt
+5. Các cách viết JavaScript
+5.1. Trong thẻ <script> của HTML
+<!-- Thẻ script ở cuối body -->
+<script>
+console.log("Trang web đã tải xong!");
+document.querySelector("h1").style.color = "blue";
+</script>
+
+Ưu điểm:
+Đơn giản, không cần file bên ngoài
+Thích hợp cho mã nhỏ hoặc trang đơn giản
+Nhược điểm:
+Không tách biệt mã HTML và JavaScript
+Khó bảo trì khi dự án lớn lên
+Không tận dụng được bộ nhớ cache của trình duyệt
+5.2. Trong file JavaScript riêng biệt
+Trong file HTML:
+<!-- Thẻ script ở cuối body -->
+<script src="scripts.js"></script>
+
+Trong file scripts.js:
+//scripts.js
+console.log("Hello World!");
+
+Ưu điểm:
+Tách biệt mã HTML và JavaScript
+Dễ bảo trì và tổ chức
+Tận dụng bộ nhớ cache của trình duyệt
+Có thể tái sử dụng trên nhiều trang
+Nhược điểm:
+Thêm request HTTP (nhưng có thể tối ưu lại bằng các build tool)
+5.3. Trong Console trình duyệt
+// Nhập trong console
+console.log("Hello World!");
+
+Ưu điểm:
+Thử nghiệm nhanh chóng
+Kiểm tra và gỡ lỗi
+Tương tác với trang web trực tiếp
+Nhược điểm:
+Mã không được lưu (trừ khi sử dụng snippet)
+Chỉ để phát triển, không phải cho sản phẩm
+5.4. Trong URL trình duyệt (JavaScript URI)
+javascript:alert('Hello World!');
+
+Không nên sử dụng cách này:
+Hạn chế về độ dài
+Tiềm ẩn nguy cơ bảo mật (XSS)
+5.5. Trong các thuộc tính xử lý sự kiện HTML
+<button onclick="alert('Xin chào!');">Nhấn vào đây!</button>
+<a href="#" onmouseover="this.style.color='red'" onmouseout="this.style.color='blue'">Hover here!</a>
+
+Ưu điểm:
+Đơn giản, dễ hiểu
+Gắn kết trực tiếp giữa phần tử và hành vi
+Nhược điểm:
+Trộn lẫn HTML và JavaScript
+Khó bảo trì
+6. Biến trong JavaScript
+6.1. Định nghĩa
+Là nơi để lưu trữ dữ liệu
+Cho phép chúng ta lưu trữ và thao tác với thông tin trong chương trình
+6.2. Đặt tên biến
+Quy tắc cơ bản:
+Bắt đầu bằng ký tự hợp lệ: Biến phải bắt đầu bằng chữ cái (a-z, A-Z), dấu gạch dưới (_) hoặc dấu đô la ($)
+Chỉ chứa ký tự hợp lệ: Phần còn lại chỉ có thể chứa chữ cái, số, dấu gạch dưới hoặc dấu đô la
+Phân biệt chữ hoa - chữ thường: myVar và MyVar là hai biến khác nhau
+Không sử dụng từ khóa: Không đặt tên biến trùng với các từ khóa của JS như: var, let, const, function, return, class, v.v.
+Các cách đặt tên biến:
+kebab-case
+Capital-Kebab-Case
+camelCase
+PascalCase
+snake_case
+UPPER_SNAKE_CASE
+dot.case
+Underscore Prefix (_)
+Double Underscore (__ - Dunder)
+6.3. Quy ước đặt tên theo kiểu dữ liệu
+Biến thông thường (camelCase)
+Sử dụng camelCase - chữ cái đầu tiên viết thường, các từ tiếp theo viết hoa chữ cái đầu
+let firstName = "Nguyễn";
+let lastName = "Văn A";
+let totalPrice = 123.45;
+let isActive = true;
+let hasPermission = false;
+
+Hằng số (UPPER_SNAKE_CASE)
+Sử dụng chữ hoa và gạch dưới cho các hằng số
+Chỉ áp dụng cho các hằng số thực sự (giá trị cố định biết trước khi viết mã)
+const MAX_SIZE = 100;
+const API_KEY = "abc123xyz";
+const PI = 3.14159;
+const DEFAULT_COLOR = "#FF0000";
+
+Lớp và Constructor (PascalCase)
+Sử dụng PascalCase (chữ hoa đầu mỗi từ) cho lớp và constructor
+class User {
+  constructor(name) {
+    this.name = name;
+  }
+}
+class ProductCategory {}
+class ShoppingCart {}
+const user = new User("Văn A");
+
+Thuộc tính private - riêng tư (dấu gạch dưới tiền tố)
+Mặc dù JavaScript không có khái niệm private thực sự (trước ES2022)
+Quy ước sử dụng dấu gạch dưới trước tên biến để biểu thị thuộc tính/phương thức private
+class User {
+  constructor() {
+    this._id = 12345; // Biểu thị thuộc tính riêng tư
+  }
+  _calculateSomething() { // Biểu thị phương thức riêng tư
+    // ...
+  }
+}
+
+6.4. Quy ước đặt tên theo mục đích
+Biến boolean
+Sử dụng tiền tố như is, has, can, should cho biến boolean
+let isLoggedIn = true;
+let hasAccess = false;
+let canEdit = true;
+let shouldRefresh = false;
+
+
+
+Hàm và phương thức
+Sử dụng động từ hoặc cụm động từ cho hàm và phương thức
+function getUserData() {}
+function calculateTotal() {}
+function validateInput() {}
+function setName() {}
+function getName() {}
+
+Mảng
+Sử dụng danh từ số nhiều cho mảng để biểu thị tập hợp
+const users = ["John", "Jane", "Mike"];
+const products = [...];
+const activeItems = [...];
+
+Đối tượng đại diện cho thực thể
+Sử dụng danh từ số ít cho đối tượng
+const user = { id: 1, name: "John" };
+const product = { id: 101, title: "Laptop" };
+const account = { id: "A001", balance: 1000 };
+
+6.5. Các quy ước khác
+Tránh tên biến ngắn không rõ nghĩa hoặc tên quá dài
+Tên biến nên nhất quán trong cùng một ngữ cảnh
+Không nhất quán:
+let getUserData = () => {};
+let fetchProducts = () => {};
+let retrieveOrders = () => {};
+
+Nhất quán:
+let getUser = () => {};
+let getProducts = () => {};
+let getOrders = () => {};
+
+6.6. Cú pháp khai báo biến
+
+Thao tác
+Cú pháp
+Ví dụ
+Khai báo biến
+let <variable-name>
+let userName
+Khởi tạo giá trị
+= <value>
+= "Nguyen Van A"
+Khai báo và khởi tạo
+let <variable-name> = <value>
+let userName = "Nguyen Van A"
+
+6.7. Từ khóa khai báo
+var
+Có thể thay đổi giá trị của biến
+Có thể khai báo lại
+Không nên sử dụng (đã lỗi thời, được thay thế bằng let và const vì có thể gây ra một số lỗi tiềm ẩn)
+let
+Có thể thay đổi giá trị của biến
+const
+Không thể thay đổi giá trị của biến
+Phải được khởi tạo giá trị ngay khi khai báo
+7. Hàm console.log()
+Là phương thức của đối tượng console trong JavaScript
+Là công cụ gỡ lỗi (debugging) và hiển thị thông tin trong quá trình phát triển
+console.log("Hello, World!"); // Hiển thị: Hello, World!
+console.log(42); // Hiển thị: 42
+console.log(true); // Hiển thị: true
+
+8. Toán tử số học
+Các toán tử cơ bản:
+Phép cộng (+)
+let a = 1;
+let b = 2;
+let total = a + b;
+console.log(total); //3
+
+Phép trừ (-)
+let a = 1;
+let b = 2;
+let total = a - b;
+console.log(total); //-1
+
+Phép chia (/)
+let a = 1;
+let b = 2;
+let result = a / b;
+console.log(result); //0.5
+
+Phép nhân (*)
+let a = 1;
+let b = 2;
+let result = a * b;
+console.log(result); //2
+
+Phép chia lấy dư (%)
+let a = 1;
+let b = 2;
+let total = 1 % 2;
+console.log(total); //1
+
+Phép lũy thừa (**)
+let a = 2;
+let b = 3;
+let total = 2 ** 3;
+console.log(total); //8
+
+Kiểu số trong JavaScript:
+int (số nguyên)
+float (số thực)
+IEEE 754 (chuẩn số thực)
+9. Hàm trong JavaScript
+9.1. Định nghĩa hàm
+Cú pháp: <function-name>() {...}
+Ví dụ:
+getTotal() {
+  console.log("Something...");
+};
+
+9.2. Gọi hàm
+Cú pháp: <function-name>()
+Ví dụ: getTotal();
+9.3. Tham số của hàm
+Cú pháp: <function-name>(<parameters>) {...}
+Ví dụ:
+getTotal(param1, param2) {
+  console.log("Params:", param1, param2);
+};
+
+9.4. Đối số truyền vào lời gọi hàm
+Cú pháp: <function-name>(<arguments>)
+Ví dụ: getTotal(123, 456) thì 123 và 456 gọi là đối số (argument)
+9.5. Return trong hàm
+Cú pháp:
+<function-name>(<parameters>) {
+  return ...
+}
+
+Ví dụ:
+getTotal(param1, param2) {
+  return param1;
+};
+const number = getTotal(123);
+console.log(number) //123
+
+9.6. Hàm không return
+Gọi hàm không return thì hàm trả về undefined
+getTotal(param1, param2) {
+  return param1;
+};
+const number = getTotal();
+console.log(number) //undefined
+
+10. Các loại hàm trong JavaScript
+10.1. Function Declaration (Khai báo hàm)
+Được định nghĩa bằng từ khóa function và có tên hàm
+Hoisting: Có thể gọi hàm trước khi khai báo trong mã vì JavaScript "nâng" (hoist) khai báo hàm lên đầu phạm vi (scope)
+Thường được sử dụng cho các hàm độc lập, có mục đích rõ ràng
+Cú pháp:
+function tenHam(thamSo) {
+  // code
+  return giaTri;
+}
+
+10.2. Function Expression (Biểu thức hàm)
+Hàm được gán cho một biến, thường là hàm vô danh (anonymous)
+Không hoisting: Không thể gọi hàm trước khi định nghĩa vì chỉ biến được hoisting, không phải giá trị hàm
+Thường dùng khi hàm là một phần của biểu thức hoặc cần gán động
+Cú pháp:
+const tenHam = function(thamSo) {
+  // code
+  return giaTri;
+};
+
+10.3. Arrow Function
+Không có this riêng: this được kế thừa từ ngữ cảnh bên ngoài (lexical scope), phù hợp với các hàm callback hoặc khi làm việc với đối tượng
+Không hoisting: Tương tự function expression, phải định nghĩa trước khi gọi
+11. Khái niệm Hoisting
+11.1. Hoisting với biến
+Chỉ các khai báo (var, let, const) được hoisting, không phải giá trị khởi tạo
+Với var:
+Biến được hoisting và khởi tạo với giá trị undefined
+Với let và const:
+Cũng được hoisting, nhưng không được khởi tạo (gây ra Temporal Dead Zone - TDZ)
+TDZ là khoảng thời gian từ đầu phạm vi đến khi biến được khai báo
+Nếu truy cập trước khi khai báo, sẽ báo lỗi ReferenceError
+11.2. Hoisting với hàm
+Chỉ Function Declaration được hoisting hoàn toàn, bao gồm cả thân hàm
+Function Expression và Arrow Function không được hoisting hoàn toàn, vì chúng được gán cho biến, và chỉ biến được hoisting
+11.3. Ưu tiên Hoisting
+Hàm Declaration được hoisting trước, sau đó mới đến biến
+12. Câu lệnh điều kiện If...else
+12.1. Cú pháp
+if (điều_kiện) {
+  // Code thực thi nếu điều_kiện là true
+} else if (điều_kiện_khác) {
+  // Code thực thi nếu điều_kiện_khác là true
+} else {
+  // Code thực thi nếu không điều kiện nào đúng
+}
+
+12.2. Mô tả
+if: Kiểm tra điều kiện, thực thi khối code nếu điều kiện là true
+else if: Kiểm tra điều kiện bổ sung nếu if trước đó là false
+else: Thực thi khi tất cả điều kiện trước đều false (không bắt buộc)
+
+
+

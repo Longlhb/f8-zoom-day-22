@@ -1,0 +1,62 @@
+- Cách kiểm tra xem 1 thuộc tính hoặc 1 phương thức thuộc object sở hưu luôn hay do kế thừa
+-> sử dụng phương thức hasOwnProperty của Object.prototype
+- Hàm tạo object có sẵn
+
+- Object.create(obj);
+-> Tạo ra một object kế thừa prototype từ một obj khác
+-> Tạo ra một đối tượng (object mới) và chỉ định 1 đối tượng (object) khác làm prototype cho đối tượng mới đó
+
+** Bind, call, apply
+
+Những hàm tạo có sẵn không cần sử dụng từ khóa new
+-> chỉ cần tạo ra 1 object literal thì giống như sử dụng từ khóa new để tạo ra object từ hàm tạo
+
+
+- Bind (ràng buộc): Giúp chỉ định cụ thể this sẽ tham chiếu về đâu (ngoại trừ arrow function)
+- Function.prototype.bind(), Function.prototype.call(), Function.prototype.apply()
+- Phương thức bind nhận một object làm đối số, phương thức này sẽ trả về một hàm mới (tham chiếu mới) với this được
+bind (ràng buộc) là object truyền trong đối số (this tham chiếu tới object làm đối số)
+- Bind (ràng buộc): Chỉ định this cụ thể sẽ tham chiếu về đâu (ngoại trừ arrow function)
+
+1. Object.prototype.toString() -> [object object]
+
+2. call, apply
+
+- Bind: Ràng buộc this, không gọi hàm
+- Call: bind + gọi
+- Apply: bind + gọi
+
+3. Toán tử instanceof
+
+Một object được kế thừa 1 chuỗi prototype chain thì khi dùng toán tử instanceof đều sẽ trả về true
+ví dụ object Tom được tạo ra từ hàm tạo Character khi sử dụng tom instanceof Character -> trả về true
+Tuy nhiên nếu sử đụng tom instanceof Object -> cũng sẽ trả về  true
+Có thể hiểu tom được kế thừa từ character prototype, character kế thừa object prototype -> do đó khi tom instanceof Object sẽ trả về true
++ Con -> cha -> ông -> ... -> ông tổ
+con instanceof cha -> true , con instanceof ông -> true
+Nguyên lý hoạt động của instanceof
+
+Object.valueOf() và Object.toString()
+
+- Object.valueOf() -> sẽ trả về chính object mà được gọi
+- Object.toString() -> sẽ trả về thể hiện của object dưới dạng chuỗi
+
+Phương thức bind, call, apply
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

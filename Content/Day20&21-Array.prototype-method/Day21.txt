@@ -1,0 +1,95 @@
+Buổi 21: Array trong JavaScript (Phần 2)
+Các phương thức trong array
+1. Phương thức map()
+Định nghĩa
+Phương thức sử dụng để tạo một mảng mới bằng cách áp dụng một hàm (callback) lên từng phần tử của mảng gốc
+Mảng mới sẽ chứa các giá trị trả về từ hàm callback
+Mảng gốc không bị thay đổi
+Cú pháp
+array.map(callback, thisArg)
+
+Tham số:
+callback: Hàm được gọi cho từng phần tử của mảng
+thisArg (tùy chọn): Giá trị được sử dụng làm this trong hàm callback
+Cách hoạt động
+map duyệt qua từng phần tử của mảng gốc
+Mỗi phần tử được truyền vào hàm callback
+Kết quả trả về từ callback sẽ được đưa vào mảng mới
+Mảng mới có cùng độ dài với mảng gốc
+Ví dụ
+1. Tăng giá trị mỗi phần tử lên gấp đôi:
+const numbers = [1, 2, 3, 4];
+const doubled = numbers.map(num => num * 2);
+console.log(doubled); // [2, 4, 6, 8]
+console.log(numbers); // [1, 2, 3, 4] (mảng gốc không đổi)
+
+2. Sử dụng index trong callback:
+const numbers = [10, 20, 30];
+const result = numbers.map((num, index) => `Index ${index}: ${num}`);
+console.log(result); // ["Index 0: 10", "Index 1: 20", "Index 2: 30"]
+
+3. Chuyển đổi mảng đối tượng:
+const users = [
+  { name: "An", age: 20 },
+  { name: "Bình", age: 25 }
+];
+const names = users.map(user => user.name);
+console.log(names); // ["An", "Bình"]
+
+Viết phương thức map2 tương tự phương thức map
+Array.prototype.map2 = function(callback, thisArg) {
+  const length = this.length;
+  const result = new Array(length);
+  for (let i = 0; i < length; i++) {
+    result[i] = callback.call(thisArg, this[i], i, this);
+  }
+  return result;
+};
+
+2. Phương thức reduce()
+Định nghĩa
+Phương thức sử dụng để "rút gọn" mảng thành một giá trị duy nhất
+Áp dụng một hàm callback lên từng phần tử của mảng
+Cú pháp
+array.reduce(callback(accumulator, currentValue, index, array), initialValue)
+
+Tham số
+callback: Hàm được gọi cho từng phần tử của mảng, nhận các tham số:
+accumulator: Giá trị tích lũy, được cập nhật sau mỗi lần gọi callback
+currentValue: Phần tử hiện tại của mảng
+index (tùy chọn): Chỉ số của phần tử hiện tại
+array (tùy chọn): Mảng gốc mà reduce được gọi
+initialValue (tùy chọn): Giá trị ban đầu của accumulator
+Nếu không cung cấp: phần tử đầu tiên của mảng sẽ được dùng làm accumulator ban đầu. Vòng lặp bắt đầu từ phần tử thứ hai
+Cách hoạt động
+reduce duyệt qua từng phần tử của mảng từ trái sang phải
+Mỗi lần gọi, hàm callback nhận accumulator và currentValue
+Thực hiện logic và trả về giá trị mới cho accumulator
+Sau khi duyệt hết mảng, reduce trả về giá trị cuối cùng của accumulator
+Ví dụ
+1. Tính tổng các phần tử trong mảng:
+const numbers = [1, 2, 3, 4];
+const sum = numbers.reduce((accumulator, currentValue) => 
+  accumulator + currentValue, 0);
+console.log(sum); // 10 (0 + 1 + 2 + 3 + 4)
+
+2. Không cung cấp initialValue:
+const numbers = [1, 2, 3, 4];
+const sum = numbers.reduce((accumulator, currentValue) => 
+  accumulator + currentValue);
+console.log(sum); // 10 (1 + 2 + 3 + 4, accumulator bắt đầu từ 1)
+
+3. Chuyển mảng thành đối tượng:
+const users = [
+  { id: 1, name: "An" },
+  { id: 2, name: "Bình" }
+];
+const userMap = users.reduce((obj, user) => {
+  obj[user.id] = user.name;
+  return obj;
+}, {});
+console.log(userMap); // { "1": "An", "2": "Bình" }
+
+Lưu ý
+Không thay đổi mảng gốc: reduce không làm thay đổi mảng ban đầu.
+initialValue: Nên cung cấp initialValue để tránh lỗi với mảng rỗng và để rõ ràng về kiểu dữ liệu của accumulator

@@ -1,0 +1,477 @@
+Buổi 22: String.prototype, Number.prototype, Math và DOM trong JavaScript
+1. Các phương thức thông dụng trong String.prototype
+Kiểm tra và tìm kiếm
+includes: Kiểm tra xem chuỗi có chứa chuỗi con nào đó không, trả về true hoặc false
+		let str = "Hello World";
+console.log(str.includes("World")); // true
+console.log(str.includes("world")); // false (phân biệt hoa thường)
+
+indexOf: Tìm vị trí xuất hiện đầu tiên của chuỗi con, trả về index (bắt đầu từ 0). Nếu không tìm thấy trả về -1
+		let str = "Hello World Hello";
+console.log(str.indexOf("Hello")); // 0
+console.log(str.indexOf("World")); // 6
+console.log(str.indexOf("xyz")); // -1
+
+lastIndexOf: Tìm vị trí xuất hiện cuối cùng của chuỗi con, trả về index (bắt đầu từ 0). Nếu không tìm thấy trả về -1
+		let str = "Hello World Hello";
+console.log(str.lastIndexOf("Hello")); // 12
+console.log(str.lastIndexOf("World")); // 6
+
+startsWith: Kiểm tra chuỗi có bắt đầu bằng chuỗi con nào đó không
+		let str = "Hello World";
+console.log(str.startsWith("Hello")); // true
+console.log(str.startsWith("World")); // false
+console.log(str.startsWith("World", 6)); // true (bắt đầu từ vị trí 6)
+Thao tác với chuỗi
+padStart: Thêm ký tự vào đầu chuỗi cho đến khi đạt độ dài mong muốn
+		let str = "5";
+console.log(str.padStart(3, "0")); // "005"
+console.log(str.padStart(4, "ab")); // "aba5"
+
+padEnd: Thêm ký tự vào cuối chuỗi cho đến khi đạt độ dài mong muốn
+		let str = "Hello";
+console.log(str.padEnd(10, ".")); // "Hello....."
+console.log(str.padEnd(8, "12")); // "Hello121"
+
+repeat: Lặp lại chuỗi một số lần nhất định
+		let str = "Ha";
+console.log(str.repeat(3)); // "HaHaHa"
+console.log("*".repeat(5)); // "*****"
+
+replace: Thay thế lần xuất hiện đầu tiên của chuỗi con bằng chuỗi mới
+		let str = "Hello World Hello";
+console.log(str.replace("Hello", "Hi")); // "Hi World Hello"
+console.log(str.replace(/Hello/g, "Hi")); // "Hi World Hi" (thay thế tất cả)
+
+slice: Cắt một phần của chuỗi từ vị trí bắt đầu đến vị trí kết thúc (không bao gồm vị trí kết thúc)
+		let str = "Hello World";
+console.log(str.slice(0, 5)); // "Hello"
+console.log(str.slice(6)); // "World"
+console.log(str.slice(-5)); // "World" (đếm từ cuối)
+Chuyển đổi định dạng
+toLowerCase: Chuyển đổi tất cả ký tự thành chữ thường
+		let str = "Hello WORLD";
+console.log(str.toLowerCase()); // "hello world"
+
+toUpperCase: Chuyển đổi tất cả ký tự thành chữ hoa
+		let str = "Hello World";
+console.log(str.toUpperCase()); // "HELLO WORLD"
+
+toString: Chuyển đổi giá trị thành chuỗi (thường dùng cho các kiểu dữ liệu khác)
+		let num = 123;
+console.log(num.toString()); // "123"
+console.log(true.toString()); // "true"
+
+Xử lý khoảng trắng
+trim: Loại bỏ khoảng trắng ở đầu và cuối chuỗi
+		let str = " Hello World ";
+console.log(str.trim()); 
+// "Hello World"
+console.log(str.trimStart()); 
+// "Hello World "
+console.log(str.trimEnd()); 
+// " Hello World"
+Chia tách chuỗi
+split: Chia chuỗi thành mảng dựa trên ký tự phân tách
+		let str = "apple,banana,orange";console.log(str.split(",")); 
+// ["apple", "banana", "orange"]
+console.log(str.split("")); 
+// ["a","p","p","l","e",",","b",...] (chia từng ký tự)
+console.log("Hello World".split(" ")); 
+// ["Hello", "World"]
+2. Các phương thức thông dụng của Number
+Phương thức của Number constructor
+Number.isInteger(): Kiểm tra xem một giá trị có phải là số nguyên hay không
+		console.log(Number.isInteger(10)); // true
+console.log(Number.isInteger(10.5)); // false
+console.log(Number.isInteger("10")); // false
+
+
+Number.isNaN(): Kiểm tra xem một giá trị có phải là NaN hay không (khác với hàm isNaN() toàn cục)
+		console.log(Number.isNaN(NaN)); // true
+console.log(Number.isNaN("hello")); // false
+console.log(isNaN("hello")); // true (hàm toàn cục)
+
+
+Number.isFinite(): Kiểm tra xem một giá trị có phải là số hữu hạn hay không
+		console.log(Number.isFinite(100)); // true
+console.log(Number.isFinite(Infinity)); // false
+console.log(Number.isFinite("100")); // false
+
+Number.parseInt(): Chuyển đổi chuỗi thành số nguyên
+		console.log(Number.parseInt("10")); // 10
+console.log(Number.parseInt("10.5")); // 10
+console.log(Number.parseInt("10px")); // 10
+console.log(Number.parseInt("abc")); // NaN
+
+Number.parseFloat(): Chuyển đổi chuỗi thành số thực
+		console.log(Number.parseFloat("10.5")); // 10.5
+console.log(Number.parseFloat("10.5px")); // 10.5
+console.log(Number.parseFloat("abc")); // NaN
+Phương thức của Number instance
+toString(): Chuyển đổi số thành chuỗi, có thể chỉ định hệ cơ số
+		let num = 255;
+console.log(num.toString()); // "255"
+console.log(num.toString(2)); // "11111111" (hệ nhị phân)
+console.log(num.toString(16)); // "ff" (hệ thập lục phân)
+
+toFixed(): Làm tròn số và trả về chuỗi với số chữ số thập phân cố định
+		let num = 3.14159;
+console.log(num.toFixed(2)); // "3.14"
+console.log(num.toFixed(0)); // "3"
+console.log((1.005).toFixed(2)); // "1.01"
+
+toPrecision(): Trả về chuỗi với số chữ số có nghĩa được chỉ định
+		let num = 123.456;
+console.log(num.toPrecision(4)); // "123.5"
+console.log(num.toPrecision(2)); // "1.2e+2"
+console.log(num.toPrecision(6)); // "123.456"
+
+toExponential(): Trả về chuỗi ở dạng ký hiệu khoa học (exponential notation)
+		let num = 1234;
+console.log(num.toExponential()); // "1.234e+3"
+console.log(num.toExponential(2)); // "1.23e+3"
+
+valueOf(): Trả về giá trị nguyên thủy của đối tượng Number
+		let num = new Number(42);
+console.log(num.valueOf()); // 42
+console.log(typeof num.valueOf()); // "number"
+Các hằng số Number quan trọng
+Number.MAX_VALUE & Number.MIN_VALUE:
+		console.log(Number.MAX_VALUE); // 1.7976931348623157e+308
+console.log(Number.MIN_VALUE); // 5e-324
+
+Number.MAX_SAFE_INTEGER & Number.MIN_SAFE_INTEGER:
+		console.log(Number.MAX_SAFE_INTEGER); // 9007199254740991
+console.log(Number.MIN_SAFE_INTEGER); // -9007199254740991
+
+Number.POSITIVE_INFINITY & Number.NEGATIVE_INFINITY:
+		console.log(Number.POSITIVE_INFINITY); // Infinity
+console.log(Number.NEGATIVE_INFINITY); // -Infinity
+
+Number.NaN:
+		console.log(Number.NaN); // NaN
+console.log(Number.isNaN(Number.NaN)); // true
+3. Math
+Các hằng số Math (Math Constants)
+Math.PI: Số π (pi) ≈ 3.14159
+		console.log(Math.PI); // 3.141592653589793
+console.log(2 * Math.PI); // Chu vi hình tròn bán kính 1
+
+Math.E: Số e (cơ số logarit tự nhiên) ≈ 2.718
+	console.log(Math.E); // 2.718281828459045
+
+Math.LN2 & Math.LN10:
+		console.log(Math.LN2); // 0.6931471805599453 (ln(2))
+console.log(Math.LN10); // 2.302585092994046 (ln(10))
+
+Math.LOG2E & Math.LOG10E:
+		console.log(Math.LOG2E); // 1.4426950408889634 (log2(e))
+console.log(Math.LOG10E); // 0.4342944819032518 (log10(e))
+
+Math.SQRT1_2 & Math.SQRT2:
+		console.log(Math.SQRT1_2); // 0.7071067811865476 (√(1/2))
+console.log(Math.SQRT2); // 1.4142135623730951 (√2)
+Phương thức Math cơ bản
+Math.abs(): Trả về giá trị tuyệt đối
+		console.log(Math.abs(-5)); // 5
+console.log(Math.abs(5)); // 5
+console.log(Math.abs(-3.14)); // 3.14
+
+Math.round(): Làm tròn đến số nguyên gần nhất
+		console.log(Math.round(4.3)); // 4
+console.log(Math.round(4.7)); // 5
+console.log(Math.round(-4.5)); // -4
+
+Math.floor(): Làm tròn xuống (số nguyên nhỏ hơn hoặc bằng)
+		console.log(Math.floor(4.9)); // 4
+console.log(Math.floor(-4.1)); // -5
+
+Math.ceil(): Làm tròn lên (số nguyên lớn hơn hoặc bằng)
+console.log(Math.ceil(4.1)); // 5
+console.log(Math.ceil(-4.9)); // -4
+
+Math.min() & Math.max():
+console.log(Math.min(1, 3, 2)); // 1
+console.log(Math.max(1, 3, 2)); // 3
+console.log(Math.min(...[1, 3, 2])); // 1 (với array)
+// Tìm min/max trong array
+let arr = [1, 5, 3, 9, 2];
+console.log(Math.min(...arr)); // 1
+console.log(Math.max(...arr)); // 9
+
+Math.random(): Tạo số ngẫu nhiên từ 0 đến 1 (không bao gồm 1)
+
+console.log(Math.random()); // Ví dụ: 0.7234567890123456
+
+// Random số nguyên từ min đến max
+function randomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+console.log(randomInt(1, 10)); // Số nguyên từ 1 đến 10
+
+// Random số thực trong khoảng
+function randomFloat(min, max) {
+  return Math.random() * (max - min) + min;
+}
+console.log(randomFloat(1, 10)); // Số thực từ 1 đến 10
+4. DOM
+Định nghĩa
+Là API cho phép JavaScript tương tác và thao tác với các phần tử HTML/XML trong trang web
+DOM biểu diễn tài liệu dưới dạng cây các đối tượng mà JavaScript có thể truy cập và thay đổi
+Cấu trúc
+element node
+attribute node
+text node
+Cấu trúc DOM Tree
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Page</title>
+</head>
+<body>
+  <div id="container">
+    <p class="text">Hello World</p>
+  </div>
+</body>
+</html>
+
+Cấu trúc DOM:
+document
+└── html
+    ├── head
+    │   └── title
+    │       └── "My Page"
+    └── body
+        └── div#container
+            └── p.text
+                └── "Hello World"
+
+Truy cập các phần tử DOM
+document.getElementById(): Tìm phần tử theo ID (trả về 1 phần tử hoặc null)
+		let element = document.getElementById("container");
+console.log(element); // <div id="container">...</div>
+
+document.getElementsByClassName(): Tìm phần tử theo class (trả về HTMLCollection)
+		let elements = document.getElementsByClassName("text");
+console.log(elements[0]); // Phần tử đầu tiên có class "text"
+
+document.getElementsByTagName(): Tìm phần tử theo tag name (trả về HTMLCollection)
+		let paragraphs = document.getElementsByTagName("p");
+console.log(paragraphs); // Tất cả thẻ <p>
+
+document.querySelector(): Tìm phần tử đầu tiên khớp với CSS selector
+		let element = document.querySelector("#container");
+let firstP = document.querySelector("p");
+let textClass = document.querySelector(".text");
+
+document.querySelectorAll(): Tìm tất cả phần tử khớp với CSS selector (trả về NodeList)
+		let allP = document.querySelectorAll("p");
+let allText = document.querySelectorAll(".text");
+Thao tác với nội dung
+innerHTML: Lấy/đặt HTML bên trong phần tử
+		let div = document.getElementById("container");
+console.log(div.innerHTML); // "<p class="text">Hello World</p>"
+div.innerHTML = "<h1>New Content</h1>";
+
+textContent: Lấy/đặt text content (không có HTML)
+		let p = document.querySelector("p");
+console.log(p.textContent); // "Hello World"
+p.textContent = "New text content";
+
+innerText: Tương tự textContent nhưng tôn trọng styling (ẩn/hiện)
+		let p = document.querySelector("p");
+p.innerText = "Visible text only";
+
+outerHTML: Lấy/đặt toàn bộ HTML bên trong phần tử và cả chính phần tử đó
+		const element = document.getElementById('myDiv');
+element.outerHTML = '<p class="new">Đây là paragraph mới</p>';
+// Element div sẽ được thay thế hoàn toàn bằng element p
+Thao tác với thuộc tính
+Tạo là lấy giá trị thuộc tính
+getAttribute() & setAttribute():
+		let img = document.querySelector("img");
+let src = img.getAttribute("src");
+img.setAttribute("alt", "New alt text");
+
+Truy cập trực tiếp thuộc tính:
+		let input = document.querySelector("input");
+console.log(input.value);
+input.value = "New value";
+console.log(input.id);
+input.id = "newId";
+Kiểm tra và xóa thuộc tính
+hasAttribute() & removeAttribute():
+	let element = document.querySelector("div");
+if (element.hasAttribute("class")) {
+element.removeAttribute("class");
+}
+Thao tác với CSS
+Thay đổi CSS inline
+let element = document.getElementById("myDiv");
+element.style.color = "red";
+element.style.backgroundColor = "blue";
+element.style.fontSize = "20px";
+Thay đổi thuộc tính class
+className & classList:
+		let element = document.querySelector("div");
+
+// className
+element.className = "new-class another-class";
+
+// classList (khuyến nghị)
+element.classList.add("new-class");
+element.classList.remove("old-class");
+element.classList.toggle("active");
+element.classList.contains("my-class"); // trả về Boolean
+
+Tạo và thêm phần tử
+createElement():
+		let newDiv = document.createElement("div");
+newDiv.textContent = "New div content";
+newDiv.className = "new-div";
+
+appendChild() & insertBefore():
+		let container = document.getElementById("container");
+let newP = document.createElement("p");
+newP.textContent = "New paragraph";
+
+// Thêm vào cuối
+container.appendChild(newP);
+
+// Thêm vào trước phần tử khác
+let firstChild = container.firstElementChild;
+container.insertBefore(newP, firstChild);
+
+insertAdjacentHTML():
+		let element = document.querySelector("div");
+element.insertAdjacentHTML("beforebegin", "<p>Before div</p>");
+element.insertAdjacentHTML("afterbegin", "<p>Start of div</p>");
+element.insertAdjacentHTML("beforeend", "<p>End of div</p>");
+element.insertAdjacentHTML("afterend", "<p>After div</p>");
+Xóa phần tử
+removeChild() & remove():
+		let parent = document.querySelector("div");let child = document.querySelector("p");
+// Cách cũ
+parent.removeChild(child);
+// Cách mới (khuyến nghị)
+child.remove();
+Truy cập Form và các phần tử
+Truy cập Form
+// Theo ID
+let form = document.getElementById("myForm");
+
+// Theo name
+let form = document.forms["myForm"];
+let form = document.forms.myForm;
+
+// Theo index
+let form = document.forms[0]; // Form đầu tiên
+
+// Theo querySelector
+let form = document.querySelector("form");
+let form = document.querySelector("#myForm");
+
+Truy cập Form Elements
+let form = document.getElementById("myForm");
+
+// Theo name
+let nameInput = form.elements["username"];
+let nameInput = form.elements.username;
+
+// Theo index
+let firstInput = form.elements[0];
+
+// Theo querySelector
+let emailInput = form.querySelector("#email");
+let passwordInput = form.querySelector("input[name='password']");
+
+Làm việc với các loại Input
+Text Input
+Lấy/đặt giá trị:
+	console.log(textInput.value);
+	textInput.value = "New value";
+
+Lấy/đặt placeholder:
+console.log(textInput.placeholder);
+ 	textInput.placeholder = "Enter your name";
+
+Focus/blur:
+	textInput.focus();
+textInput.blur();
+Form events
+Submit Event
+let form = document.querySelector("form");
+form.addEventListener("submit", function(e) {
+  e.preventDefault(); // Ngăn submit mặc định
+  
+  // Xử lý form data
+  let formData = new FormData(form);
+  console.log("Form submitted!");
+  
+  // Hoặc submit programmatically
+  // form.submit();
+});
+
+5. Xây dựng todoApp
+Các bước thực hiện:
+B1: Tạo form HTML
+B2: Lấy form đã tạo thông qua DOM
+B3: Lấy giá trị của form khi submit lưu vào mảng
+B4: Xoá dữ liệu cũ trong ô input và focus lại vào nó
+B5: Chuyển mảng (danh sách) thành element ul, li
+B6: Gắn element ul, li vào DOM
+Ví dụ TodoApp:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Todo List</title>
+</head>
+<body>
+  <form id="todo-form">
+    <input type="text" id="todo-input" />
+    <button type="submit">Add</button>
+  </form>
+  <ul id="todo-list"></ul>
+  
+  <script>
+    const todoForm = document.getElementById("todo-form");
+    const todoInput = document.getElementById("todo-input");
+    const todoList = document.getElementById("todo-list");
+    const tasks = [];
+    
+    todoForm.onsubmit = function (event) {
+      event.preventDefault();
+      tasks.unshift({ name: todoInput.value, completed: false }); // Thêm task mới với completed: false
+      todoInput.value = ""; // Clear input
+      todoInput.focus(); // Focus input
+      renderTasks();
+    };
+    
+    function renderTasks() {
+      const html = tasks
+        .map(
+          (task) => `
+            <li>
+              ${task.name}
+              <i class="${
+                task.completed
+                  ? "fa-solid fa-square-check"
+                  : "fa-regular fa-square"
+              }"></i>
+              <button class="edit">
+                <i>Edit</i>
+              </button>
+              <button class="delete">
+                <i>Delete</i>
+              </button>
+            </li>
+          `
+        )
+        .join("");
+      todoList.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

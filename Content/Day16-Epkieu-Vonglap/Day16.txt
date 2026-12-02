@@ -1,0 +1,174 @@
+Buổi 16: Ép kiểu và vòng lặp trong JavaScript
+1. Ép kiểu (Type Coercion)
+1.1 Ép kiểu tường minh (Explicit Coercion)
+Định nghĩa: Chủ động chuyển đổi kiểu dữ liệu, sử dụng hàm hoặc toán tử
+Các phương pháp:
+String(123) → '123'
+Number('123') → 123
+Boolean(0) → false
++'123' → 123 (sử dụng dấu +)
+parseInt('123px') → 123
+1.2 Ép kiểu ngầm định (Implicit Coercion)
+Định nghĩa: Quá trình JavaScript tự động chuyển đổi kiểu dữ liệu khi thực hiện các phép toán hoặc so sánh
+Ví dụ:
+'5' + 2 → '52' (number 2 được ép thành string)
+'5' - 2 → 3 (string '5' được ép thành number)
+2. Toán tử tăng giảm (++, --)
+2.1 Prefix (Đứng trước biến)
+Cú pháp: ++a hoặc --a
+Hoạt động: Tăng/giảm giá trị trước, rồi trả về giá trị mới
+2.2 Postfix (Đứng sau biến)
+Cú pháp: a++ hoặc a--
+Hoạt động: Trả về giá trị hiện tại, rồi mới tăng/giảm sau
+3. Vòng lặp For
+3.1 Định nghĩa
+Khái niệm: Cấu trúc lặp cơ bản nhất, gồm 3 phần: khởi tạo, điều kiện, và cập nhật
+3.2 Cấu trúc
+for (initialization; condition; afterthought) {
+    statement
+}
+
+3.3 Cách hoạt động
+Bước 1: Initialization (Khởi tạo)
+Thực thi chỉ một lần khi bắt đầu vòng lặp
+Thường dùng để khai báo và gán giá trị ban đầu cho biến đếm
+Có thể khai báo biến với var, let
+Biến khai báo với let chỉ tồn tại trong phạm vi vòng lặp
+Bước 2: Condition (Kiểm tra điều kiện)
+Được kiểm tra trước mỗi lần lặp
+Nếu true: thực thi câu lệnh trong vòng lặp
+Nếu false: thoát khỏi vòng lặp
+Nếu bỏ trống: vòng lặp chạy vô hạn (luôn true)
+Bước 3: Statement (Câu lệnh thực thi)
+Là câu lệnh được thực thi mỗi khi điều kiện trả về true
+Đây chính là phần "thân" của vòng lặp
+Bước 4: Afterthought (Cập nhật)
+Thực thi sau mỗi lần lặp
+Thường dùng để tăng/giảm biến đếm
+Chạy trước khi kiểm tra điều kiện lần tiếp theo
+3.4 Các dạng Statement
+Single Statement (Câu lệnh đơn)
+for (let i = 0; i < 3; i++)
+    console.log(i); // Chỉ một câu lệnh
+
+Block Statement (Khối câu lệnh)
+for (let i = 0; i < 3; i++) {
+    console.log(i);
+    console.log("Lần lặp thứ " + (i + 1));
+    // Nhiều câu lệnh trong dấu {}
+}
+
+Empty Statement (Câu lệnh rỗng)
+// Tất cả logic xử lý trong phần afterthought
+for (let i = 0; i < 5; console.log(i++)); // Câu lệnh rỗng với ;
+
+// Hoặc
+for (let i = 0; i < 5; i++) {
+    ; // Câu lệnh rỗng - không làm gì
+}
+
+// Ví dụ thực tế với empty statement
+let sum = 0;
+for (let i = 1; i <= 10; sum += i++); // Tính tổng 1-10
+console.log(sum); // 55
+
+3.5 Ví dụ cơ bản
+for (let i = 0; i < 5; i++) {
+    console.log(i); // In ra: 0, 1, 2, 3, 4
+}
+
+3.6 Vòng lặp vô hạn
+Nguyên nhân: Thiếu điều kiện để thoát
+Lưu ý: Nên tránh để vòng lặp vô hạn, có thể gây ra crash ứng dụng nếu không được kiểm soát
+3.7 Các từ khóa điều khiển
+Break
+Chức năng: Dùng để thoát khỏi vòng lặp ngay lập tức
+for (let i = 0; i < 10; i++) {
+    if (i === 3) {
+        break; // Thoát vòng lặp khi i = 3
+    }
+    console.log(i); // In ra: 0, 1, 2
+}
+
+Continue
+Chức năng: Bỏ qua lần lặp hiện tại và chuyển đến lần lặp tiếp theo
+for (let i = 0; i < 5; i++) {
+    if (i === 2) {
+        continue; // Bỏ qua khi i = 2
+    }
+    console.log(i); // In ra: 0, 1, 3, 4
+}
+
+Label
+Chức năng: Cho phép đặt tên cho vòng lặp và điều khiển các vòng lặp lồng nhau
+outer: for (let i = 0; i < 3; i++) {
+    inner: for (let j = 0; j < 3; j++) {
+        if (i === 1 && j === 1) {
+            break outer; // Thoát cả vòng lặp ngoài
+        }
+        console.log(i, j);
+    }
+}
+// Kết quả: (0,0), (0,1), (0,2), (1,0)
+
+4. Vòng lặp While
+4.1 Định nghĩa
+Khái niệm: Cấu trúc lặp cho phép thực thi một đoạn code nhiều lần dựa trên một điều kiện
+Điều kiện: Vòng lặp sẽ tiếp tục chạy khi điều kiện còn đúng (true) và dừng lại khi điều kiện trở thành sai (false)
+4.2 Cú pháp
+while (điều_kiện) {
+    // Code được thực thi
+}
+
+4.3 Cách hoạt động
+Bước 1: Kiểm tra điều kiện trước khi thực thi
+Bước 2: Nếu điều kiện đúng, thực thi code trong khối lệnh
+Bước 3: Sau khi thực thi xong, quay lại bước 1
+Bước 4: Nếu điều kiện sai, thoát khỏi vòng lặp
+4.4 Ví dụ
+let i = 1;
+while (i <= 5) {
+    console.log(i);
+    i++; // Tăng i lên 1
+}
+// Kết quả: 1, 2, 3, 4, 5
+
+4.5 Vòng lặp vô hạn
+Nguyên nhân: Thiếu điều kiện để thoát
+Lưu ý: Nên tránh để vòng lặp vô hạn, có thể gây ra crash ứng dụng nếu không được kiểm soát
+while (true) {
+    console.log("Hello");
+    // Thiếu điều kiện để thoát
+}
+
+4.6 Các từ khóa điều khiển
+Label
+Chức năng: Cho phép đặt tên cho vòng lặp và điều khiển các vòng lặp lồng nhau
+outerLoop: while (true) {
+    console.log("Vòng lặp ngoài");
+    let i = 0;
+    while (i < 3) {
+        if (i === 1) {
+            break outerLoop; // Thoát khỏi vòng lặp có label "outerLoop"
+        }
+        console.log("Vòng lặp trong:", i);
+        i++;
+    }
+}
+console.log("Kết thúc");
+
+Break
+Chức năng: Dùng để thoát khỏi vòng lặp ngay lập tức
+Continue
+Chức năng: Bỏ qua lần lặp hiện tại và chuyển đến lần lặp tiếp theo
+5. Vòng lặp Do-While
+5.1 Định nghĩa
+Khái niệm: Là một biến thể của vòng lặp while với đặc điểm quan trọng: luôn thực thi ít nhất 1 lần trước khi kiểm tra điều kiện
+6. Các chủ đề nâng cao (Sẽ được học tiếp)
+6.1 For-In, For-Of
+Các vòng lặp chuyên dụng cho đối tượng và mảng
+6.2 Object cơ bản
+Thuộc tính và phương thức
+Từ khóa this
+6.3 Câu lệnh Switch
+Cách viết và sử dụng câu lệnh switch

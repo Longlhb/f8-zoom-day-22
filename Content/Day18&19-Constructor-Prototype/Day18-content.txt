@@ -1,0 +1,149 @@
+------- Day 18. Constructor Function, Prototype ---------------
+
+1. Constructor Function
+- Gọi là 1 hàm xây dựng, mục đích chính  dùng để tạo ra 1 đối tượng (để xây dựng 1 đối tượng)
+- Để tạo 1 object: ví dụ tạo 2 object tom và jerry
+
+const tom = {
+    name: "tom",
+    hp = 1000,
+    atk = 100,
+    attack(target) {
+        target.hp -= this.atk;
+    }
+}
+
+const jerry = {
+    name: "jerry",
+    hp = 1000,
+    atk = 100,
+    attack(target) {
+        target.hp -= this.atk;
+    }
+}
+ 
+ * So sánh 2 object trên trong hệ thống có thể nhận thấy rằng dù 2 object khác giá trị 
+ nhưng vẫn giống nhau về key và phương thức
+ * Vậy nếu như có nhiều hơn 2 object giống nhau như vậy trong cùng hệ thống thì việc lặp lại
+ các object này là vô cùng nhiều.
+ * Ngoài ra nếu có object sai về cấu trúc ví dụ: object jerry thiếu phương thức hoặc key so với cấu trúc được quy định
+ -> Sẽ dẫn tới lỗi logic
+
+=> Vậy để giải quyết vấn đề này cần phải sử dụng đến một thứ gọi là bản tạo hay hàm tạo (constructor function)
+
+- Sử dụng constructor function 
+-- Cách tạo ra 1 hàm tạo
+ * Hãy viết hàm theo đúng cú pháp hàm thông thường (LƯU Ý: Không sử dụng arrow function)
+ * Viết hoa chữ cái đầu tên hàm để xác định đó là constructor (đây là quy ước)
+ * Tham số của constructor function là những thuộc tính sẽ có trong object (chỉ có thuộc tính, không có phương thức)
+ * ví dụ: tạo 1 constructor function là character cho 2 object trên
+
+ function Character(name, hp, atk) {
+    this.name = name;
+    this.hp = hp;
+    this.atk = atk;
+ }
+
+-- Cách sử dụng hàm tạo;
+ - kết hợp với từ khóa new
+const tom = new Character("tom", 1000, 100);
+-> tạo ra đối tượng
+
+- Các Constructor function có sẵn:
+ - Hàm tạo (constructor) của kiểu dữ liệu nguyên thủy
+ + String
+ + Number
+ + Boolean
+ + Symbol (không phải constructor) -> tồn tại hàm nhưng không phải constructor
+ + BigInt (không phải constructor) -> tồn tại hàm nhưng không phải constructor
+** Lưu ý: Null và Underfined sẽ không có constructor
+
+ - Hàm tạo của kiểu object: -> không có sự khác biệt vì nó đã là object
+ + Object
+ + Array
+ + Function
+-> nếu không dùng từ khóa new các hàm ở trên sẽ chỉ đơn giản dùng để ép kiểu
+-> nếu sử dụng từ khóa new thì sẽ trả về đối tượng, ví dụ: new String() -> trả về đối tượng String,...
+
+- Cơ chế Wrapped Object (auto boxing)
+
+
+2. Prototype
+- Là nền móng của object trong JavaScript
+- JavaScript -> Prototype-base : Tạo ra những cái kế thừa trên khái niệm prototype
+
+- 1. Mỗi hàm (trừ arrow) sẽ được JavaScript mặc định tạo một thuộc tính tên là "prototype" là 1 object
+có thuộc tính constructor tham chiếu về chính constructor.
+- 2. Mỗi object được tạo ra bởi một constructor sẽ kế thừa lại Constructor.prototype
+- 3. Prototype là 1 object
+ + Ông tổ object là Object.prototype bởi vì không kế thừa từ bất kỳ object nào khác, đứng đầu chuỗi
+ + Object literal -> kế thừa Object.prototype
+- 4. Truy cập đối tượng mà object kế thừa: sử dụng cú pháp obj.__proto__
+-> cú pháp chuẩn: Object.getPrototypeOf(obj)
+- 5. Object tạo bởi các hàm tạo có sẵn như String, Number, Boolean,.. thì sẽ kế thừa hàm tạo đó .prototype
+ví dụ Object tạo bởi String sẽ kế thừa String.prototype, String.prototype kế thừa Object.prototype
+
+- 6. 2 trường hợp không kế thừa prototype:
+   + Object.prototype không kế thừa vì nó là ông tổ object
+   + Object.create(null)
+
+Từ khóa this nâng cao
+
+- Tại ngữ cảnh toàn cục trên trình duyệt, thì "this" tham chiếu tới đối tượng window.
+
+- Khi gọi hàm không thông qua một đối tượng(gọi hàm theo cách thông thường), thì lúc này "this" sẽ tham chiếu
+về đối tượng toàn cục, ở trên trình duyệt web nó là "window"
+
+- Gọi hàm theo cách thông thường nhưng ở trong "Strict mode" (chế độ nghiêm ngặt của JavaScript), thì lúc này
+"this" sẽ tham chiếu tới "undefined"
+
+-> chế độ nghiêm ngặt
+ + Để sử dụng chế độ nghiêm ngặt thì khai báo ở vị trí đầu file 'use strict';
+
+- Gọi hàm như một phương thức của đối tượng, this sẽ trỏ tới đối tượng đó.
+-> trong chế độ nghiêm ngặt cũng tương tự
+
+- Arrow function không có "this" riêng của nó, thay vào đó nó kế thừa this từ phạm vi nơi nó được định nghĩa
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

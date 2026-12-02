@@ -1,0 +1,112 @@
+------------- Day 22. String, Number, Math -------------
+
+----------Phương thức String ---------------------
+
+1. Phương thức at(index) -> trả về ký tự tại vị trí index được truyền vào
+
+2. Phương thức concat() -> nối chuỗi
+-> trả về một chuỗi mới -> không sửa đổi chuỗi gốc
+
+3. Phương thức endWith(param) -> kiểm tra xem có kết thúc chuỗi với ký tự hoặc chuỗi param truyền vào hay không
+-> trả về kiểu boolean
+
+4. phương thức include(param) -> kiểm tra 1 chuỗi con (param) có nằm trong chuỗi cha hay không
+
+5. Phương thức indexOf(param) -> trả về vị trí của chuỗi param trong chuỗi
+
+6. phương thức padStart(), padEnd() -> chèn thêm ký tự vào đầu hoặc cuối chuỗi
+
+7. Phương thức repeat() -> lặp lại chuỗi
+
+8. Phương thức replace() -> thay thế chuỗi đầu tiên tìm thấy
+
+9. Phương thức replaceAll() -> thay thế chuỗi tìm thấy (thay toàn bộ chuỗi)
+
+10. Phương thức slice() -> Cắt chuỗi
+
+11. Phương thức split() -> cắt từ
+
+12. Phương thức trim() -> loại bỏ khoảng trắng dư thừa
+
+--------- Phương thức Number, Math --------------------
+
+1. Phương thức toFixed() -> giới hạn phần sau thập phân
+-> dùng trên số nhưng trả về chuỗi
+
+2. Phương thức toExponential() -> chuyển thành số mũ
+
+3. Cách lấy tất cả tham số cách nhau bằng dấu ,
+
+4. Phương thức Math.random() -> trả ra số ngẫu nhiên từ 0 -> nhỏ hơn 1
+
+
+----------------- DOM -----------------------
+DOM (Document Object Model): Mô hình hóa lại đối tượng trong tài liệu html
+- Mỗi 1 phần từ (element) sẽ được coi là 1 đối tượng
+- Thẻ html là 1 phần từ (element)
+- DOM là 1 object, mỗi object sẽ đại diện cho 1 phần từ trong DOM
+
+- 1 thẻ HTML được gọi là 1 element NODE, nội dung bên trong thẻ được gọi là text NODE, thuộc tính (attribute) của 1 thẻ gọi là Attribute NODE
+Ví dụ:
+<a href="https://google.com">Hello</a>
+ + thẻ <a></a>: element NODE
+ + Nội dung (hello): text NODE
+ + Thuộc tính (href): attribute NODE
+
+DOM để làm gì: DOM dùng để quản lý của mô hình cây DOM, cây DOM ánh xạ 1-1 với phần tử trên giao diện
+-> sinh ra để toàn quyền chỉnh sửa cây DOM
+
+!!** Cách để lấy được phần tử trong DOM **!!
+1. Lấy qua ID:
+- Đặt id cho phần từ html:
+sử dụng document.getElementById("id"); -> trả về phần từ tương ứng, không thấy trả về null.
+ví dụ: const email = document.getElementById("email");
+
++ Nếu có 2 id trùng nhau -> tìm thấy thằng đầu tiên và trả về thằng đầu tiên
+
+2. Lấy qua tên thẻ (tagname):
+- Sử dụng document.getElementsByTagName(): Trả về HTML Collection (array-like), không thấy trả về HTML Collection rỗng.
+
+3. Lấy qua classname:
+- sử dụng document.getElementsByClassName(): Trả về HTML Collection (array-like), không thấy trả về HTML Collection rỗng.
+
+
+=> Phổ biến và thường hay sử dụng lấy phần tử thông qua CSS selectors:
+4. Lấy qua querySelector:
+Sử dụng 
+document.querySelector("#submit")
+-> Trả về phần tử đầu tiên khớp với selector
+
+5. Lấy qua querySelectorAll
+Sử dụng 
+document.querySelectorAll("#submit")
+-> trả về danh sách (Node List) toàn bộ các phần tử khớp với selector
+
+6. Làm việc với innerHTML và innerText
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

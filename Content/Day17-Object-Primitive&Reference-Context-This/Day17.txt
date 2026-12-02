@@ -1,0 +1,388 @@
+Buổi 17: Object cơ bản và nâng cao trong JavaScript
+I. Object cơ bản
+1. Định nghĩa
+Object là gì: Một thực thể độc lập bao gồm tập hợp các thuộc tính (properties)
+Thuộc tính: Mỗi thuộc tính là sự kết hợp giữa tên (key) và giá trị (value)
+Phương thức: Khi giá trị của thuộc tính là một function, thì thuộc tính đó được gọi là phương thức (method)
+Đặc điểm: JavaScript được thiết kế dựa trên mô hình hướng đối tượng, Object có thể so sánh với các vật thể trong đời thực
+2. Cấu trúc cơ bản
+{
+  property1: value1,
+  property2: value2,
+  "property n": value3,
+  ...
+}
+
+3. Các cách khởi tạo Object
+3.1. Object Initializer (Object Literal)
+Mô tả: Tạo đối tượng trực tiếp bằng cú pháp sử dụng dấu {} (dấu ngoặc nhọn)
+Đặc điểm: Đây là cách đơn giản và phổ biến nhất để tạo object
+Cú pháp:
+ const objectName = {  
+       property1: value1,  
+       property2: value2,  
+       method: function() {    
+             // code  
+       }
+
+  };
+Ví dụ:
+ const honda = {  
+     model: "CRV",  
+     year: 2025,  
+     run: function () {    
+          console.log("Run");  
+     }
+ };
+3.2. Constructor Function
+Mô tả: Tạo đối tượng bằng cách sử dụng hàm tạo - constructor function kết hợp với từ khóa new
+Đặc điểm: Cách để tạo ra nhiều object có cùng kiểu (cùng thuộc tính và phương thức)
+Cú pháp:
+ function FunctionName(param1, param2) {  
+      this.property1 = param1;  
+      this.property2 = param2;  
+      this.method = function() {    
+           // code  
+      };
+ }
+Ví dụ:
+ function Car(model, year) {  
+      this.model = model;  
+      this.year = year;
+ }
+ const honda = new Car("CRV", 2025);
+ const toyota = new Car("Fortuner", 2023);
+3.3. Object.create()
+Mô tả: Tạo đối tượng với prototype được chỉ định và các thuộc tính tùy chọn
+Đặc điểm: Cách để tạo các object kế thừa từ một object khác hoặc để kiểm soát prototype chain
+Cú pháp: Object.create(proto, [propertiesObject])
+proto: Object hoặc null, được sử dụng làm prototype cho object mới
+propertiesObject (tùy chọn): Object chứa các mô tả thuộc tính để định nghĩa các thuộc tính cho object mới
+Đặc điểm quan trọng:
+Kế thừa prototype: Cho phép chỉ định trực tiếp prototype của object mới
+Tạo object không có prototype: Nếu truyền null cho proto, object mới sẽ không kế thừa từ bất kỳ prototype nào
+Ví dụ:
+ const Animal = {  
+          type: "Invertebrates",  
+          displayType() {    
+                console.log(this.type);  
+          },
+ };
+ const animal1 = Object.create(Animal);
+ animal1.displayType(); // Logs: Invertebratesconst 
+
+ fish = Object.create(Animal);
+ fish.type = "Fishes";
+ fish.displayType(); // Logs: Fishes
+3.4. new Object()
+Mô tả: Tạo đối tượng bằng hàm tạo có sẵn Object
+Đặc điểm: Thường được sử dụng để bọc một giá trị nguyên thủy và chuyển nó thành object
+Cú pháp:
+ const objectName = new Object();
+ // Or
+ const objectName = new Object(value);
+Ví dụ tạo empty object:
+ const person = new Object();
+ person.name = "John";
+ person.age = 30;
+ person.city = "New York";
+ person.greet = function() {  
+       return `Hello, I'm ${this.name}`;
+ };
+Ví dụ với tham số khởi tạo:
+ const numObj = new Object(42); // Number {42}
+ const strObj = new Object("Hello"); // String {"Hello"}
+ const boolObj = new Object(true); // Boolean {true}
+II. Thuộc tính (Property)
+1. Định nghĩa
+Thuộc tính là gì: Các giá trị được liên kết với một object, thể hiện đặc điểm hoặc thông tin của object đó
+Cấu trúc: Mỗi thuộc tính bao gồm một key (tên) và một value (giá trị)
+Kiểu dữ liệu: Giá trị có thể là bất kỳ kiểu dữ liệu nào: số, chuỗi, mảng, hàm, hoặc thậm chí là một object khác
+2. Truy cập thuộc tính
+2.1. Dot Notation (Ký hiệu chấm)
+Đặc điểm:
+Cách ngắn gọn, đơn giản
+Không dùng được với tên có space, ký tự đặc biệt hoặc biến
+Ví dụ:
+ // Đọc
+console.log(myCar.make);
+console.log(myCar.engine.cylinders);
+
+// Ghi
+myCar.color = "red";myCar.engine.fuel = "gasoline";
+2.2. Bracket Notation (Ký hiệu ngoặc vuông)
+Đặc điểm:
+Cú pháp mạnh mẽ trong JavaScript để truy cập thuộc tính của object
+Có thể truy cập tên có space, ký tự đặc biệt, biến và tên bắt đầu bằng số
+Ví dụ:
+ // Các trường hợp cơ bản
+ myCar["make"] = "Ford";
+ myCar["model"] = "Mustang";
+ // Tên có space
+myCar["registration date"] = "2020-01-15";
+// Tên trong biến
+const propertyName = "year";
+myCar[propertyName] = 2020;
+// Tên được tính toán
+const prefix = "engine";
+myCar[prefix + "Type"] = "V8"; // engineType
+
+// Ví dụ phức tạp
+const myObj = {};
+const str = "dynamicProperty";
+const randomNum = Math.random();
+myObj[str] = "This property name was in a variable";
+myObj[randomNum] = "Random number as key";
+myObj[""] = "Empty string key";
+3. Duyệt các thuộc tính (có thể đếm được)
+3.1. Sử dụng vòng lặp for...in
+const person = {
+  name: "Alice",
+  age: 30,
+  city: "New York"
+};
+
+for (const key in person) {
+  if (person.hasOwnProperty(key)) {
+    console.log(`${key}: ${person[key]}`);
+  }
+}
+// Output:
+// name: Alice
+// age: 30
+// city: New York
+
+3.2. Sử dụng Object.keys()
+const keys = Object.keys(person);
+console.log(keys); // ["name", "age", "city"]
+
+keys.forEach(key => {
+  console.log(`${key}: ${person[key]}`);
+});
+
+4. Xóa thuộc tính
+4.1. Cú pháp
+delete object.propertyName;
+// hoặc
+delete object['propertyName'];
+
+4.2. Đặc điểm
+Kết quả của delete:
+Trả về true nếu thuộc tính được xóa thành công hoặc thuộc tính không tồn tại
+Trả về false nếu thuộc tính không thể xóa (ví dụ: thuộc tính không configurable)
+Thuộc tính không thể xóa: Nếu thuộc tính được định nghĩa với configurable: false thì không thể xóa nó
+Xóa thuộc tính trong prototype: delete chỉ xóa thuộc tính trực tiếp trên object, không ảnh hưởng đến thuộc tính trong prototype chain
+III. Phương thức (Method)
+1. Định nghĩa
+Method là gì: Một thuộc tính của object mà giá trị của nó là một hàm
+Mục đích: Phương thức là hành động mà object có thể thực hiện
+2. Cách định nghĩa phương thức
+2.1. Cú pháp truyền thống
+const person = {
+  name: "John",
+  age: 30,
+  greet: function() {
+    return `Xin chào, tôi là ${this.name}`;
+  }
+};
+
+2.2. Cú pháp rút gọn (ES6)
+const person = {
+  name: "John",
+  age: 30,
+  greet() {
+    return `Xin chào, tôi là ${this.name}`;
+  }
+};
+
+2.3. Arrow function (cần lưu ý về this)
+const person = {
+  name: "John",
+  greet: () => {
+    // Chú ý: arrow function không có `this` riêng
+    return "Xin chào";
+  }
+};
+
+IV. Object nâng cao
+1. Từ khóa this
+1.1. Định nghĩa
+this là gì: Từ khóa đặc biệt trong JavaScript đại diện cho context (ngữ cảnh) mà một hàm được gọi
+Trong object: this thường tham chiếu đến chính object đó
+Ví dụ cơ bản:
+ const person = {  name: "An",  age: 25,  introduce() {    console.log(`Tôi là ${this.name}, ${this.age} tuổi`);  }};person.introduce(); // "Tôi là An, 25 tuổi"// this ở đây tham chiếu đến object person
+
+
+1.2. Các trường hợp khác nhau của this
+Function call thông thường:
+this sẽ tham chiếu tới object window trong trình duyệt
+this là undefined nếu ở chế độ strict mode
+Method call: this trong phương thức của một đối tượng sẽ tham chiếu tới đối tượng đó
+Arrow function: this được kế thừa từ ngữ cảnh bên ngoài
+1.3. Các trường hợp đặc biệt
+1.3.1. Vấn đề: Mất context khi truyền method
+Vấn đề
+const counter = {
+  count: 0,
+  increment() {
+    this.count++;
+    console.log(this.count);
+  }
+};
+
+// Vấn đề
+setTimeout(counter.increment, 1000); // this sẽ không tham chiếu đến counter
+
+Giải pháp
+// Giải pháp 1: Arrow function
+setTimeout(() => counter.increment(), 1000);
+
+// Giải pháp 2: bind()
+setTimeout(counter.increment.bind(counter), 1000);
+
+1.3.2. this trong nested object
+const company = {
+  name: "ABC Corp",
+  department: {
+    name: "IT",
+    getInfo() {
+      console.log(this.name); // "IT" (không phải "ABC Corp")
+    }
+  }
+};
+
+1.3.3. this trong constructor
+function Person(name) {
+  this.name = name;
+  this.greet = function() {
+    console.log(`Xin chào, tôi là ${this.name}`);
+  };
+}
+
+const person1 = new Person("An");
+person1.greet(); // "Xin chào, tôi là An"
+
+2. Ngữ cảnh (Context)
+2.1. Định nghĩa
+Context là gì: Ngữ cảnh trong JavaScript bao gồm Execution Context (ngữ cảnh thực thi) và Lexical Context (ngữ cảnh từ pháp)
+2.2. Các loại ngữ cảnh
+2.2.1. Execution Context
+Định nghĩa: Môi trường mà JavaScript code được thực thi, chứa tất cả thông tin cần thiết để chạy code
+Các loại Execution Context:
+a) Global Execution Context
+Ngữ cảnh thực thi đầu tiên được tạo khi JavaScript engine bắt đầu chạy
+Tất cả code không nằm trong function đều thuộc Global Context
+// Code ở global scope
+var globalVar = "Đây là global";
+let globalLet = "Global let";
+function globalFunction() {
+  console.log("Hàm global");
+}
+// Tất cả này đều thuộc Global Execution Context
+
+b) Function Execution Context
+Được tạo ra khi bắt đầu gọi hàm và kết thúc khi hàm thực hiện xong
+Mỗi lần gọi hàm sẽ tạo ra một context mới
+function outerFunction() {
+  var outerVar = "Outer variable";
+  
+  function innerFunction() {
+    var innerVar = "Inner variable";
+    console.log(outerVar); // Có thể truy cập outerVar
+  }
+  
+  innerFunction(); // Tạo Function Execution Context mới
+}
+
+outerFunction(); // Tạo Function Execution Context
+
+c) Eval Execution Context
+Được tạo khi sử dụng eval()
+// Code được thực thi trong Eval Context riêng biệt
+eval('var evalVar = "Tôi từ eval"');
+eval('console.log("Hello from eval")');
+console.log(evalVar); // "Tôi từ eval"
+
+2.2.2. Lexical Context
+Định nghĩa: Lexical Context được xác định bởi vị trí code được viết, không phải nơi nó được gọi
+var globalVar = "Global";
+
+function outerFunction() {
+  var outerVar = "Outer";
+  
+  function innerFunction() {
+    var innerVar = "Inner";
+    // innerFunction có thể truy cập:
+    console.log(innerVar);  // "Inner"
+    console.log(outerVar);  // "Outer"
+    console.log(globalVar); // "Global"
+  }
+  
+  return innerFunction;
+}
+
+const myFunc = outerFunction();
+myFunc(); // Vẫn có thể truy cập outerVar nhờ closure
+
+3. Primitive và Reference Data Types
+3.1. Primitive types (Kiểu dữ liệu nguyên thủy)
+Nơi lưu trữ: Memory Stack - vùng nhớ ngăn xếp
+Đặc điểm:
+Không thể sửa kiểu dữ liệu nguyên thủy (tính Immutable)
+Khi so sánh các kiểu dữ liệu nguyên thủy, ta so sánh giá trị của chúng (tham trị)
+3.2. Reference (Kiểu dữ liệu tham chiếu)
+Nơi lưu trữ: Memory Heap - vùng nhớ heap
+Đặc điểm:
+Có thể sửa được kiểu dữ liệu tham chiếu (tính Mutable)
+Khi so sánh kiểu tham chiếu, ta so sánh địa chỉ trỏ tới vùng nhớ, chứ không phải so sánh giá trị thực tế
+4. Sao chép dữ liệu tham chiếu
+4.1. Shallow copy (Sao chép nông)
+4.1.1. Định nghĩa
+Tạo ra một bản sao mới của object hoặc array, nhưng chỉ sao chép tầng đầu tiên (các thuộc tính trực tiếp)
+4.1.2. Đặc điểm
+Chỉ sao chép các thuộc tính ở cấp cao nhất (top-level)
+Các thuộc tính lồng nhau (nested objects/arrays) vẫn giữ nguyên tham chiếu đến object gốc
+Thay đổi các thuộc tính lồng nhau trong bản sao sẽ ảnh hưởng đến object gốc và ngược lại
+4.1.3. Một số cách thực hiện
+a) Sử dụng spread operator (...)
+const obj1 = { name: "Nguyen Van A", info: { age: 25 } };
+const shallowCopy = { ...obj1 };
+
+b) Sử dụng Object.assign({}, original)
+const shallowCopy = Object.assign({}, original);
+
+4.2. Deep copy (Sao chép sâu)
+4.2.1. Định nghĩa
+Tạo ra một bản sao hoàn toàn độc lập của object hoặc array, bao gồm tất cả các thuộc tính lồng nhau
+Mọi dữ liệu, kể cả các object/array lồng nhau, đều được sao chép vào vùng nhớ mới, không giữ tham chiếu đến dữ liệu gốc
+4.2.2. Đặc điểm
+Sao chép toàn bộ cấu trúc dữ liệu, bao gồm các thuộc tính lồng nhau
+Thay đổi bản sao không ảnh hưởng đến object gốc và ngược lại
+Tốn nhiều bộ nhớ và thời gian hơn shallow copy
+4.2.3. Một số cách thực hiện
+a) Sử dụng JSON.parse(JSON.stringify())
+Không sử dụng được với các trường hợp object không thể chuyển về định dạng json
+const deepCopy = JSON.parse(JSON.stringify(obj1));
+
+b) Sử dụng hàm có sẵn structuredClone(original)
+Hỗ trợ nhiều "kiểu dữ liệu": Date, RegExp, Map, Set,...
+Không hỗ trợ sao chép function, DOM node, hoặc các object có prototype tùy chỉnh không thể tuần tự hóa
+c) Sử dụng thư viện như Lodash
+const deepCopy = _.cloneDeep(obj1);
+
+d) Tự viết hàm đệ quy để sao chép sâu (dành cho trường hợp phức tạp)
+function deepCopy(obj) {
+  if (obj === null || typeof obj !== 'object') {
+    return obj;
+  }
+  
+  const copy = Array.isArray(obj) ? [] : {};
+  
+  for (let key in obj) {
+    if (obj.hasOwnProperty(key)) {
+      copy[key] = deepCopy(obj[key]);
+    }
+  }
+  
+  return copy;
+}

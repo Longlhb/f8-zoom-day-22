@@ -1,0 +1,437 @@
+Buổi 20: Các phương thức làm việc với mảng trong JavaScript
+1. Định nghĩa
+Tất cả các mảng trong JavaScript đều kế thừa từ Array.prototype
+Khi học về thuộc tính, phương thức trong mảng, tức là học thuộc tính, phương thức được định nghĩa trong Array.prototype
+2. Phân loại các phương thức
+Mutating Methods (Thay đổi mảng gốc)
+push() - Thêm phần tử vào cuối mảng
+pop() - Xóa phần tử ở cuối mảng
+shift() - Xóa phần tử ở đầu mảng
+unshift() - Thêm phần tử vào đầu mảng
+splice() - Xóa, thay thế hoặc thêm phần tử
+sort() - Sắp xếp mảng
+reverse() - Đảo ngược mảng
+Non-mutating Methods (Không thay đổi mảng gốc)
+map() - Tạo mảng mới với các phần tử đã biến đổi
+filter() - Lọc các phần tử theo điều kiện
+reduce() - Tích lũy thành một giá trị duy nhất
+forEach() - Thực hiện hàm với mỗi phần tử
+slice() - Trích xuất một phần của mảng
+concat() - Nối các mảng
+join() - Nối các phần tử thành chuỗi
+Accessor Methods (Phương thức truy cập)
+indexOf() - Tìm vị trí của phần tử
+includes() - Kiểm tra sự tồn tại của phần tử
+find() - Tìm phần tử đầu tiên thỏa điều kiện
+3. Các phương thức phổ biến
+3.1. Phương thức at()
+Định nghĩa
+Phương thức để truy cập phần tử trong mảng bằng chỉ số
+Hỗ trợ chỉ số âm
+Trả về phần tử tại vị trí được chỉ định hoặc undefined nếu chỉ số nằm ngoài phạm vi
+Cú pháp
+array.at(index)
+
+Cách hoạt động
+1. Tham số là chỉ số dương (giống bracket notation)
+const arr = ['a', 'b', 'c', 'd', 'e'];
+arr.at(0) // 'a'
+arr.at(2) // 'c'
+arr[2]    // 'c' (tương đương)
+
+2. Tham số là chỉ số âm (điểm mạnh)
+const arr = ['a', 'b', 'c', 'd', 'e'];
+arr.at(-1) // 'e' (phần tử cuối)
+arr.at(-2) // 'd' (phần tử áp cuối)
+arr.at(-5) // 'a' (phần tử đầu)
+
+So sánh với bracket notation
+const arr = [10, 20, 30, 40, 50];
+
+
+// Truy cập phần tử cuối
+arr[arr.length - 1] // 50 (cách cũ)
+arr.at(-1)          // 50 (cách mới, ngắn gọn hơn)
+
+// Chỉ số âm với bracket notation
+arr[-1]             // undefined (không hoạt động!)
+
+3.2. Phương thức concat()
+Định nghĩa
+Phương thức sử dụng để nối hai hoặc nhiều mảng lại với nhau
+Không thay đổi mảng gốc mà trả về một mảng mới
+Cú pháp
+array1.concat(array2, array3, ..., arrayN)
+
+Cách hoạt động
+Tạo ra một mảng mới chứa tất cả phần tử từ mảng gốc
+Thêm các phần tử từ các mảng được truyền vào theo thứ tự
+Không làm thay đổi mảng gốc (immutable)
+Chỉ nối ở cấp độ shallow (không nối sâu các mảng con)
+Ví dụ
+// Nối hai mảng
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+const result = arr1.concat(arr2);
+console.log(result); // [1, 2, 3, 4, 5, 6]
+console.log(arr1);   // [1, 2, 3] - mảng gốc không thay đổi
+
+// Nối nhiều mảng
+const arr3 = [7, 8];
+const result2 = arr1.concat(arr2, arr3);
+console.log(result2); // [1, 2, 3, 4, 5, 6, 7, 8]
+
+// Nối với các giá trị đơn lẻ
+const result3 = arr1.concat(4, 5, [6, 7]);
+console.log(result3); // [1, 2, 3, 4, 5, 6, 7]
+
+3.3. Phương thức slice()
+Định nghĩa
+Phương thức được sử dụng để trích xuất một phần của mảng
+Trả về mảng mới chứa các phần tử đã được sao chép
+Không làm thay đổi mảng gốc
+Cú pháp
+array.slice(start, end)
+
+Tham số
+start (tùy chọn): Vị trí bắt đầu (bao gồm), mặc định là 0
+end (tùy chọn): Vị trí kết thúc (không bao gồm), mặc định là length của mảng
+Cách hoạt động
+Trả về mảng mới chứa các phần tử từ vị trí start đến end-1
+Không thay đổi mảng gốc (immutable)
+Chấp nhận chỉ số âm (đếm từ cuối mảng)
+Nếu start >= end, trả về mảng rỗng
+Ví dụ
+const fruits = ['apple', 'banana', 'orange', 'grape', 'kiwi'];
+
+// Lấy từ vị trí 1 đến 3 (không bao gồm 3)
+console.log(fruits.slice(1, 3)); // ['banana', 'orange']
+
+// Lấy từ vị trí 2 đến cuối
+console.log(fruits.slice(2)); // ['orange', 'grape', 'kiwi']
+
+// Lấy từ đầu đến vị trí 3
+console.log(fruits.slice(0, 3)); // ['apple', 'banana', 'orange']
+
+// Mảng gốc không thay đổi
+console.log(fruits); // ['apple', 'banana', 'orange', 'grape', 'kiwi']
+
+3.4. Phương thức splice()
+Định nghĩa
+Phương thức sử dụng để thay đổi nội dung mảng bằng cách xóa, thay thế hoặc thêm phần tử
+Khác với slice(), splice() thay đổi trực tiếp mảng gốc
+Cú pháp
+array.splice(start, deleteCount, item1, item2, ..., itemN)
+
+Tham số
+start (bắt buộc): Vị trí bắt đầu thay đổi
+deleteCount (tùy chọn): Số lượng phần tử cần xóa, mặc định là từ start đến cuối mảng
+item1, item2, ... (tùy chọn): Các phần tử mới để thêm vào
+Cách hoạt động
+Thay đổi trực tiếp mảng gốc (mutable)
+Trả về mảng chứa các phần tử đã bị xóa
+Có thể thực hiện 3 thao tác: xóa, thêm, thay thế
+Chấp nhận chỉ số âm (đếm từ cuối mảng)
+Nếu deleteCount = 0, chỉ thêm phần tử không xóa gì
+Ví dụ
+const fruits = ['apple', 'banana', 'orange', 'grape', 'kiwi'];
+
+// Xóa 2 phần tử từ vị trí 1
+const removed = fruits.splice(1, 2);
+console.log(removed); // ['banana', 'orange'] - phần tử bị xóa
+console.log(fruits);  // ['apple', 'grape', 'kiwi'] - mảng gốc đã thay đổi
+
+// Xóa từ vị trí 2 đến cuối
+const numbers = [1, 2, 3, 4, 5];
+numbers.splice(2);
+console.log(numbers); // [1, 2]
+
+3.5. Phương thức push()
+Định nghĩa
+Phương thức sử dụng để thêm phần tử vào cuối mảng
+Làm thay đổi mảng gốc
+Cú pháp
+array.push(element1, element2, ..., elementN)
+
+Cách hoạt động
+Thêm một hoặc nhiều phần tử vào cuối mảng
+Thay đổi mảng gốc (mutable)
+Trả về độ dài mới của mảng sau khi thêm
+Hiệu suất cao vì chỉ thêm vào cuối
+Ví dụ
+const fruits = ['apple', 'banana'];
+
+// Thêm 1 phần tử
+const newLength = fruits.push('orange');
+console.log(fruits);    // ['apple', 'banana', 'orange']
+console.log(newLength); // 3
+
+// Thêm nhiều phần tử
+fruits.push('grape', 'kiwi');
+console.log(fruits); // ['apple', 'banana', 'orange', 'grape', 'kiwi']
+
+// Thêm mảng khác (sẽ thêm cả mảng như 1 phần tử)
+fruits.push(['mango', 'pear']);
+console.log(fruits); // ['apple', 'banana', 'orange', 'grape', 'kiwi', ['mango', 'pear']]
+
+3.6. Phương thức pop()
+Định nghĩa
+Phương thức sử dụng để xóa phần tử ở cuối mảng
+Làm thay đổi mảng gốc
+Cú pháp
+array.pop()
+
+Cách hoạt động
+Xóa và trả về phần tử cuối cùng của mảng
+Thay đổi mảng gốc (mutable)
+Trả về undefined nếu mảng rỗng
+Ví dụ
+const numbers = [1, 2, 3, 4, 5];
+
+// Xóa phần tử cuối
+const lastElement = numbers.pop();
+console.log(lastElement); // 5
+console.log(numbers);     // [1, 2, 3, 4]
+
+// Xóa liên tiếp
+numbers.pop();
+numbers.pop();
+console.log(numbers); // [1, 2]
+
+// Xóa từ mảng rỗng
+const empty = [];
+console.log(empty.pop()); // undefined
+
+3.7. Phương thức unshift()
+Định nghĩa
+Phương thức sử dụng để thêm phần tử vào đầu mảng
+Làm thay đổi mảng gốc
+Cú pháp
+array.unshift(element1, element2, ..., elementN)
+
+Cách hoạt động
+Thêm một hoặc nhiều phần tử vào đầu mảng
+Thay đổi mảng gốc (mutable)
+Trả về độ dài mới của mảng
+Ví dụ
+const colors = ['red', 'blue'];
+
+// Thêm 1 phần tử vào đầu
+const newLength = colors.unshift('green');
+console.log(colors);    // ['green', 'red', 'blue']
+console.log(newLength); // 3
+
+// Thêm nhiều phần tử vào đầu
+colors.unshift('yellow', 'purple');
+console.log(colors); // ['yellow', 'purple', 'green', 'red', 'blue']
+
+// Thứ tự thêm vào giữ nguyên
+const arr = [3];
+arr.unshift(1, 2);
+console.log(arr); // [1, 2, 3]
+
+3.8. Phương thức shift()
+Định nghĩa
+Phương thức sử dụng để xóa phần tử ở đầu mảng
+Làm thay đổi mảng gốc
+Cú pháp
+array.shift()
+
+Cách hoạt động
+Xóa và trả về phần tử đầu tiên của mảng
+Thay đổi mảng gốc (mutable)
+Trả về undefined nếu mảng rỗng
+Ví dụ
+const animals = ['cat', 'dog', 'bird', 'fish'];
+
+// Xóa phần tử đầu
+const firstElement = animals.shift();
+console.log(firstElement); // 'cat'
+console.log(animals);      // ['dog', 'bird', 'fish']
+
+// Xóa liên tiếp
+animals.shift();
+animals.shift();
+console.log(animals); // ['fish']
+
+// Xóa từ mảng rỗng
+const empty = [];
+console.log(empty.shift()); // undefined
+
+3.9. Phương thức indexOf()
+Định nghĩa
+Phương thức được sử dụng để tìm kiếm vị trí đầu tiên của một phần tử trong mảng
+Không làm thay đổi mảng gốc và trả về chỉ số của phần tử được tìm thấy
+Cú pháp
+array.indexOf(searchElement, fromIndex)
+
+Tham số
+searchElement (bắt buộc): Phần tử cần tìm kiếm
+fromIndex (tùy chọn): Vị trí bắt đầu tìm kiếm, mặc định là 0
+Cách hoạt động
+Tìm kiếm từ trái sang phải (từ đầu đến cuối mảng)
+Trả về chỉ số đầu tiên của phần tử được tìm thấy
+Trả về -1 nếu không tìm thấy phần tử
+Sử dụng so sánh nghiêm ngặt (===) để kiểm tra
+Không so sánh được NaN
+Chấp nhận chỉ số âm cho fromIndex
+Ví dụ
+const fruits = ['apple', 'banana', 'orange', 'banana', 'kiwi'];
+
+// Tìm vị trí đầu tiên của 'banana'
+console.log(fruits.indexOf('banana')); // 1
+
+// Tìm phần tử không tồn tại
+console.log(fruits.indexOf('grape')); // -1
+
+// Tìm phần tử tồn tại nhiều lần (chỉ trả về vị trí đầu tiên)
+console.log(fruits.indexOf('banana')); // 1 (không phải 3)
+
+// Tìm với chỉ số bắt đầu
+console.log(fruits.indexOf('banana', 2)); // 3 (bắt đầu từ vị trí 2)
+
+Viết indexOf2 tương tự indexOf
+Array.prototype.indexOf2 = function (searchElement, fromIndex = 0) {
+  const length = this.length;
+  
+  // Xử lý fromIndex âm
+  if (fromIndex < 0) {
+    fromIndex = Math.max(0, length + fromIndex);
+  }
+  
+  // Tìm kiếm từ vị trí fromIndex
+  for (let i = fromIndex; i < length; i++) {
+    if (this[i] === searchElement) {
+      return i;
+    }
+  }
+  
+  // Không tìm thấy, trả về -1
+  return -1;
+}
+
+3.10. Phương thức includes()
+Định nghĩa
+Phương thức sử dụng để kiểm tra một phần tử có tồn tại trong mảng hay không
+Không làm thay đổi mảng gốc và trả về giá trị boolean
+Cú pháp
+array.includes(searchElement, fromIndex)
+
+Tham số
+searchElement (bắt buộc): Phần tử cần kiểm tra
+fromIndex (tùy chọn): Vị trí bắt đầu tìm kiếm, mặc định là 0
+Cách hoạt động
+Tìm kiếm từ trái sang phải (từ đầu đến cuối mảng)
+Trả về true nếu tìm thấy phần tử
+Trả về false nếu không tìm thấy phần tử
+Sử dụng thuật toán SameValueZero để so sánh (tương tự === nhưng xử lý NaN đặc biệt)
+Chấp nhận chỉ số âm cho fromIndex
+Ví dụ
+const fruits = ['apple', 'banana', 'orange', 'kiwi'];
+
+// Kiểm tra phần tử tồn tại
+console.log(fruits.includes('banana')); // true
+console.log(fruits.includes('grape'));  // false
+
+// Phân biệt hoa thường
+console.log(fruits.includes('Apple')); // false
+console.log(fruits.includes('apple')); // true
+
+// Với số
+const numbers = [1, 2, 3, 4, 5];
+console.log(numbers.includes(3)); // true
+console.log(numbers.includes(6)); // false
+
+// Với NaN
+const special = [1, 2, NaN, 4, 5];
+// includes() có thể tìm thấy NaN (khác với indexOf)
+console.log(special.includes(NaN)); // true
+console.log(special.indexOf(NaN));  // -1
+// Điều này là do includes() sử dụng SameValueZero
+console.log(Number.isNaN(NaN));     // true
+
+Viết includes2 tương tự includes
+Array.prototype.includes2 = function (searchElement, fromIndex = 0) {
+  const length = this.length;
+  
+  // Xử lý fromIndex âm
+  if (fromIndex < 0) {
+    fromIndex = Math.max(0, length + fromIndex);
+  }
+  
+  // Tìm kiếm từ vị trí fromIndex
+  for (let i = fromIndex; i < length; i++) {
+    // Sử dụng SameValueZero comparison (giống như includes gốc)
+    if (this[i] === searchElement || (Number.isNaN(this[i]) && Number.isNaN(searchElement))) {
+      return true;
+    }
+  }
+  
+  return false;
+}
+
+3.11. Phương thức forEach()
+Định nghĩa
+Phương thức sử dụng để thực hiện một hàm callback cho mỗi phần tử trong mảng
+Không thay đổi mảng gốc và không trả về giá trị mới
+Cú pháp
+array.forEach(callback(currentValue, index, array), thisArg)
+
+Tham số
+callback (bắt buộc): Hàm được thực hiện cho mỗi phần tử
+currentValue: Giá trị của phần tử hiện tại
+index (tùy chọn): Chỉ số của phần tử hiện tại
+array (tùy chọn): Mảng gốc đang được duyệt
+thisArg (tùy chọn): Giá trị được sử dụng làm this khi thực hiện callback
+Cách hoạt động
+Duyệt qua từng phần tử của mảng theo thứ tự từ trái sang phải
+Thực hiện hàm callback cho mỗi phần tử
+Không thay đổi mảng gốc (immutable)
+Không trả về giá trị (trả về undefined)
+Không duyệt qua các phần tử rỗng (sparse array)
+Không thể dừng giữa chừng (không có break/continue)
+Ví dụ
+const fruits = ['apple', 'banana', 'orange'];
+
+// Sử dụng chỉ currentValue
+fruits.forEach(function(fruit) {
+  console.log(fruit);
+});
+// apple
+// banana
+// orange
+
+// Sử dụng arrow function
+fruits.forEach(fruit => console.log(fruit.toUpperCase()));
+// APPLE
+// BANANA
+// ORANGE
+
+// Sử dụng cả currentValue và index
+fruits.forEach((fruit, index) => {
+  console.log(`${index}: ${fruit}`);
+});
+// 0: apple
+// 1: banana
+// 2: orange
+
+Viết forEach2 tương tự forEach
+Array.prototype.forEach2 = function (callback, thisArg) {
+  const length = this.length;
+  
+  // Lặp qua từng phần tử trong mảng
+  for (let i = 0; i < length; i++) {
+    // Chỉ gọi callback cho các index có giá trị (bỏ qua sparse array holes)
+    if (i in this) {
+      // Gọi callback với thisArg nếu được cung cấp
+      if (thisArg !== undefined) {
+        callback.call(thisArg, this[i], i, this);
+      } else {
+        callback(this[i], i, this);
+      }
+    }
+  }
+  
+  // forEach không trả về gì (undefined)
+  return undefined;
+}

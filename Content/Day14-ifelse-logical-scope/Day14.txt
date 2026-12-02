@@ -1,0 +1,181 @@
+!! If else, toán tử logical, scope và kiểu dữ liệu !!
+Buổi 14: Câu lệnh rẽ nhánh và toán tử logic trong JS
+1. Câu lệnh If...Else
+Mục đích
+Điều khiển luồng chương trình dựa trên điều kiện
+Cú pháp cơ bản
+if (điều_kiện) {
+    // Khối mã chạy nếu điều kiện là true
+} else {
+    // Khối mã chạy nếu điều kiện là false
+}
+Các thành phần
+điều_kiện: Một biểu thức trả về giá trị true hoặc false (boolean)
+if: Nếu điều kiện true, khối mã trong if sẽ chạy
+else: Nếu điều kiện false, khối mã trong else sẽ chạy (phần else là tùy chọn)
+If...Else If...Else
+Kiểm tra nhiều điều kiện theo thứ tự
+Chỉ thực thi khối mã của điều kiện đầu tiên đúng
+Ví dụ
+let day = "Wednesday";
+let time = 21;
+
+if (time < 12) {
+    console.log("Buổi sáng thứ " + day);
+} else if (time < 18) {
+    console.log("Buổi chiều thứ " + day);
+} else {
+    console.log("Buổi tối thứ " + day);
+}
+// Kết quả: "Buổi tối thứ Wednesday"
+2. Switch Case
+Mục đích
+Điều khiển luồng chương trình bằng cách so sánh một giá trị với nhiều trường hợp
+Là cách thay thế cho if...else if...else khi có nhiều điều kiện cần kiểm tra trên cùng một giá trị
+Cú pháp
+switch (biểu_thức) {
+    case giá_trị_1:
+        // Khối mã chạy nếu biểu_thức === giá_trị_1
+        break;
+    case giá_trị_2:
+        // Khối mã chạy nếu biểu_thức === giá_trị_2
+        break;
+    // ...các case khác
+    default:
+        // Khối mã chạy nếu không có case nào khớp
+}
+Các thành phần
+biểu_thức: Giá trị cần so sánh (có thể là số, chuỗi, biến, v.v.)
+case giá_trị: So sánh biểu_thức với giá_trị bằng toán tử === (so sánh nghiêm ngặt)
+break: Dừng việc thực thi các case tiếp theo sau khi tìm thấy trường hợp khớp
+default: (Tùy chọn) Khối mã chạy nếu không có case nào khớp, tương tự else
+Ví dụ cơ bản
+let day = "Wednesday";
+switch (day) {
+    case "Monday":
+        console.log("Hôm nay là thứ Hai.");
+        break;
+    case "Wednesday":
+        console.log("Hôm nay là thứ Tư.");
+        break;
+    case "Friday":
+        console.log("Hôm nay là thứ Sáu.");
+        break;
+    default:
+        console.log("Hôm nay không phải thứ Hai, Tư, hay Sáu.");
+}
+// Kết quả: "Hôm nay là thứ Tư."
+Fall-through (không dùng break)
+let score = 85;
+switch (true) {
+    case score >= 90:
+        console.log("Hạng A");
+        break;
+    case score >= 80:
+        console.log("Hạng B");
+        // Không có break, sẽ chạy tiếp
+    case score >= 70:
+        console.log("Đạt yêu cầu");
+        break;
+    default:
+        console.log("Không đạt");
+}
+// Kết quả:
+// "Hạng B"
+// "Đạt yêu cầu"
+3. Toán tử so sánh
+Mục đích
+Sử dụng để so sánh giá trị giữa hai biến hoặc biểu thức
+Các loại toán tử so sánh
+Toán tử so sánh nghiêm ngặt
+=== (strict equality)
+So sánh cả giá trị và kiểu dữ liệu
+Trả về true nếu cả hai giá trị bằng nhau và có cùng kiểu dữ liệu
+Ví dụ: 5 === 5 (true), 5 === "5" (false)
+!== (strict inequality)
+So sánh cả giá trị và kiểu dữ liệu
+Trả về true nếu hai giá trị khác nhau hoặc có kiểu dữ liệu khác
+Ví dụ: 5 !== 10 (true), 5 !== "5" (true)
+Toán tử so sánh lỏng lẻo
+== (loose equality)
+So sánh giá trị, tự động chuyển đổi kiểu dữ liệu (type coercion) nếu cần
+Trả về true nếu giá trị sau khi chuyển đổi bằng nhau
+Ví dụ: 5 == "5" (true), 0 == false (true)
+!= (loose inequality)
+So sánh giá trị, thực hiện chuyển đổi kiểu dữ liệu nếu cần
+Trả về true nếu giá trị sau khi chuyển đổi khác nhau
+Ví dụ: 5 != "6" (true), 0 != false (false)
+Khuyến khích
+Nên ưu tiên dùng === và !== để tránh lỗi do chuyển đổi kiểu dữ liệu ngầm định
+Đặc biệt quan trọng khi làm việc với các kiểu dữ liệu khác nhau
+4. Toán tử ba ngôi (Ternary Operator)
+Mục đích
+Cách viết ngắn gọn để thay thế cho cấu trúc if...else đơn giản
+Thực thi một trong hai biểu thức dựa trên điều kiện
+Cú pháp
+điều_kiện ? biểu_thức_nếu_true : biểu_thức_nếu_false
+Các thành phần
+điều_kiện: Một biểu thức trả về true hoặc false
+biểu_thức_nếu_true: Giá trị hoặc mã thực thi nếu điều kiện là true
+biểu_thức_nếu_false: Giá trị hoặc mã thực thi nếu điều kiện là false
+Ví dụ
+let hour = 21;
+let greeting = hour < 12 ? "Chào buổi sáng!" : "Chào buổi tối!";
+console.log(greeting); // "Chào buổi tối!"
+Tương đương với if...else:
+let hour = 21;
+let greeting;
+if (hour < 12) {
+    greeting = "Chào buổi sáng!";
+} else {
+    greeting = "Chào buổi tối!";
+}
+console.log(greeting); // "Chào buổi tối!"
+5. Toán tử logic khác
+Toán tử NOT (!)
+Mục đích: Đảo ngược giá trị logic của một biểu thức
+Hoạt động:
+Nếu biểu thức là true, kết quả là false
+Nếu biểu thức là false, kết quả là true
+Type coercion: Toán tử ! thực hiện chuyển giá trị thành boolean trước khi đảo ngược
+Cú pháp: !biểu_thức
+Ví dụ:
+let isActive = true;
+console.log(!isActive); // false
+console.log(!false); // true
+console.log(!!0); // false (dùng !! để chuyển đổi thành boolean)
+console.log(!0); // true
+console.log(!"hello"); // false
+Toán tử AND (&&)
+Mục đích: Trả về true nếu tất cả các biểu thức đều true
+Hoạt động:
+Đánh giá từ trái sang phải, dừng lại khi gặp false đầu tiên
+Trả về giá trị của biểu thức cuối cùng nếu tất cả đều true
+Trả về giá trị false đầu tiên nếu có
+Cú pháp: biểu_thức_1 && biểu_thức_2
+Ví dụ:
+let a = 5;
+let b = 10;
+console.log(a > 0 && b > 0); // true (vì cả hai đều true)
+console.log(a > 0 && b < 0); // false (vì b < 0 là false)
+console.log(0 && 5); // 0 (trả về giá trị false đầu tiên)
+console.log(5 && 10); // 10 (trả về giá trị cuối cùng vì cả hai true)
+Toán tử OR (||)
+Mục đích: Trả về true nếu ít nhất một biểu thức là true
+Hoạt động:
+Đánh giá từ trái sang phải, dừng lại khi gặp true đầu tiên
+Trả về giá trị của biểu thức đầu tiên là true
+Trả về giá trị false cuối cùng nếu tất cả đều false
+Cú pháp: biểu_thức_1 || biểu_thức_2
+Ví dụ:
+let x = 0;
+let y = 10;
+console.log(x > 0 || y > 0); // true (vì y > 0 là true)
+console.log(x > 0 || y < 0); // false (vì cả hai đều false)
+console.log(0 || 5); // 5 (trả về giá trị true đầu tiên)
+console.log(0 || ""); // "" (trả về giá trị false cuối cùng)
+Thứ tự độ ưu tiên từ cao đến thấp của ba toán tử logic !, &&, ||:
+! (NOT) - cao nhất
+&& (AND) - trung bình
+|| (OR) - thấp nhất
+

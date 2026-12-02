@@ -1,0 +1,37 @@
+----------- Date Function --------------
+- Hàm Date -> Hàm có sẵn trong JavaScript
+-> trả về một chuỗi thể hiện thời gian hiện tại
+console.log(Date())
+
+- Timestamp -> là số giây hoặc mili giây được tính từ mốc thời gian 00:00:00 ngày 1/1/1970;
+
+- Phương thức Date.now() -> trả về số mili giây
+
+- Phương thức Date.parse("") -> trả ra Timestamp từ chuỗi thời gian đưa vào
+
+- ISO 8601: Theo định dạng yyyy-mm-ddThh:mm:ss.mlsZ
+Ví dụ : 2024-01-01T10:00:00.200+07:00
+
+- Phương thức Date.UTC()
+
+Các cách tạo đối tượng Date:
++ new Date(): -> không truyền giá trị, trả về đối tượng date đại diện cho thời điểm hiện tại (tính theo giờ của máy tính)
+ví dụ let date = new Date()
+-> Muốn tạo date cho 1 thời điểm cụ thể -> truyền giá trị vào Date() -> truyền theo tiêu chuẩn ISO 8601, hoặc truyền Timestamp
+hoặc truyền theo Date.UTC()
+
+Các cách kiểm tra đối tượng Date hợp lệ
++ Sử dụng isNaN() -> khi không hợp lệ nó sẽ true, còn hợp lệ nó sẽ trả về false
++ Sử dụng date.getTime() -> hợp lệ trả về Timestamp, không hợp lệ trả về NaN
++ date.toString() === "Invalid Date".
+
+Chuyển đổi object date sang chuỗi
+
+sử dụng phương thức 
++ toISOString() -> trả về chuỗi theo định dạng ISO 6801
++ toLocaleString() -> chuyển đổi ra định dạng cho người dùng cuối đọc
++ toLocaleDateString() -> Trả về ngày tháng năm
++ toLocaleTimeString() -> trả về thời gian
+
+
+

@@ -1,0 +1,232 @@
+--------- Day17. Object, Primitive & Reference, Context, This -----------
+I. Object cơ bản
+
+1. Object
+
+const student = {
+    firstName = "John",
+    lastName = "Smith",
+    age: 18,
+    address: "HN, VN",
+    getAge(){
+        return student.age;
+    },
+    getFullname() {
+        return `${student.firstName} ${student.lastName}`
+    }
+}
+
+-> Khởi tạo 1 object student.
+Object dùng để chỉ hoặc mô tả cho 1 đối tượng, ở đây object student mô tả cho đối tượng là sinh viên;
+Object được khai báo bằng tên object (thường là số ít vì thể hiện 1 đối tượng) và sử dụng cặp key: value trong cặp ngoặc {}.
+Xem ví dụ ở trên
+Trong đó key là thuộc tính hoặc phương thức của đối tượng, value là giá trị của thuộc tính đó
+Ví dụ:
+- Thuộc tính (properties): firstName, lastName, age, address. Dùng để mô tả tên tuổi, địa chỉ của đối tượng sinh viên với giá trị tương ứng
+- Phương thức (method): Là thuộc tính nhưng là 1 hàm để chỉ hành động hoặc làm 1 việc gì đó trên đối tượng. getAge, getFullname
+
+Truy cập giá trị thuộc tính trong object bằng cách sử dụng object.key
+ví dụ student.age -> lấy ra tuổi của student,...
+student.getAge() -> thực hiện phương thức của student (vì phương thức là hàm nên phải gọi hàm).
+
+2. Từ khóa this (this keyword)
+-Lý thuyết: this sẽ tham chiếu tới đối tượng (object) mà nó thuộc về.
+- 1. This trong phương thức của 1 đối tượng sẽ tham chiếu tới đối tượng đó.
+
+const student = {
+    firstName = "John",
+    lastName = "Smith",
+    age: 18,
+    address: "HN, VN",
+    getAge(){
+        return this.age;
+    },
+    getFullname() {
+        return `${this.firstName} ${this.lastName}`
+    }
+}
+
+-> this ở đây tham chiếu tới chính đối tượng student, nên student.age = this.age vì this đang được hiểu 
+là student (đối tượng mà nó tham chiếu đến).
+
+- 2. This ở ngữ cảnh toàn cục sẽ tham chiếu tới object window
+- 3. Arrow function không có this riêng của nó, 
+this trong arrow function sẽ tham chiếu tới this của nơi arrow function được tạo ra.
+=> xem xét ngữ cảnh (context của arrow function)
+-> nếu arrow function được tạo ra ở ngữ cảnh toàn cục -> this sẽ tham chiếu đến object window.
+-> nếu arrow function được tạo ra ở ngữ cảnh hàm (trong 1 hàm khác) -> this của function 
+đó tham chiếu đến đâu thì this của arrow function sẽ tham chiếu đến đó.
+
+
+3. Context:
+- 1. Ngữ cảnh toàn cục (không nằm trong bất cứ hàm nào). global context
+ - Khi nào được tạo ra: Khi bắt đầu chạy một chương trình với JavaScript.
+   + Trình duyệt: Khi mở tab.
+ - Khi nào kết thúc: Khi chương trình kết thúc
+   + Trình duyệt: Khi tắt tab.
+* Lưu trữ tất cả các biến, hàm toàn cục
+
+- 2. Ngữ cảnh hàm. (nằm trong 1 hàm) function context
+  + Khi nào được tạo ra: Khi bắt đầu gọi 1 hàm
+  + Kết thúc khi hàm thực hiện xong (return)
+  * Mỗi lần gọi hàm sẽ luôn tạo ra 1 context mới
+  * Trừ arrow function
+
+* Từ khóa this tham chiếu về đâu
+1. Global context this -> window
+2. Function context:
+   + Gọi hàm theo các thông thường this -> window
+   + Gọi hàm thông qua 1 object -> object gọi phương thức đó.
+   + Arrow function không có context -> this của nơi khai báo arrow function.
+
+
+4. Cách viết "switch"
+
+II. Object nâng cao.
+1. Tại sao có thể sửa được Object khi dùng const
+
+2. Primitive và Reference data types
+
+- 1. Primitive - nguyên thủy (kiểu dữ liệu đơn giản)
+ + String
+ + Number
+ + BigInt
+ + Boolean
+ + Symbol
+ + Null
+ + Undefined
+- 2. Reference - Tham chiếu (kiểu dữ liệu phức tạp)
+ + Object
+ + Array
+ + Function
+ + Other types of objects...
+
+JavaScript Enginee: Chrome V8
+
+- Stack: Lưu dữ liệu kiểu nguyên thủy (Primitive)
+- Heap: Lưu dữ liệu kiểu tham chiếu (Reference)
+
+- Cách copy 1 object sang object mới:
+ + Sử dụng hàm Object.assign
+
+Immutable: Bất biến (Không thể thay đổi)
+Mutable  : Có thể thay đổi
+
+
+Shallow copy: Sao chép nông (Sao chép ra được cấp 1 là object mới, còn các cấp thấp hơn vẫn là tham chiếu cũ)
+Deep copy: Sao chép sâu (Sao chép toàn bộ các cấp đều là object mới (đều là tham chiếu mới))
+
+-------------- More ------------------------
+1. Object literal
+
+const user = {
+    username: "user123",
+    address: "HCM, VN"
+}
+
+-> Đây gọi là object literals bao gồm 1 gặp key: value; Ví dụ trên tạo 1 object để lưu trữ thông tin user
+
+Có thể tạo object bằng cách khác như sử dụng hàm constructor, Object.create();
+
+- Làm việc với object cơ bản:
+ + Thêm 1 cặp key: value mới.
+  -> Có thể sử dụng cú pháp object.tên thuộc tính mới
+  Ví dụ: object hiện tại:
+   const car = {
+    make: "Toyota",
+    model: "Camry",
+  }
+  * Thêm một thuộc tính mới vào object car như sau: car.color = "Gray"; HOẶC sử dụng cú pháp car["color"] = "Gray";
+
+ + Truy cập và cập nhật giá trị
+ - Sử dụng cú pháp object.key(key bên trong object) để truy cập tới giá trị của key đó trong object
+ Ví dụ: car.model HOẶC sử dụng cú pháp object[key] -> car["model"];
+ - Để cập nhật 1 giá trị value của object -> truy cập tới giá trị đó bằng cú pháp ở trên và thực hiện gán lại giá trị
+ Ví dụ: car.model = "Vios";
+
+ + Xóa 1 cặp key:value
+ - Sử dụng từ khóa delete và sử dụng cú pháp delete object.key hoặc delete object[key];
+ Ví dụ: delete car.make hoặc delete car["make"];
+
+ + Sử dụng Object destructuring
+ - Để sử dụng được Object destructuring (phân rã key, value của object) sử dụng cú pháp:
+ const { key1, key2,...} = object;
+ Ví dụ: const { make, model } = car;
+
+-> Nếu truy cập tới 1 giá trị không có trong object thì giá trị trả về sẽ là Undefined
+
+ + Cách kiểm tra có thuộc tính có trong object hay không bằng cú pháp (key in object)
+ Ví dụ: if ("make" in car) {
+    có thuộc tính;
+ } else {
+    không có thuộc tính;
+ }
+
+2. Phương thức của Object
+
+-> Là những phương thức có sẵn của JavaScript chỉ cần gọi khi muốn sử dụng
+
+- 1. Phương thức Object.key(obj)
+-> Nhận tham số đầu vào là một object và return về 1 mảng chứa tên thuộc tính của object này
+
+- 2. Phương thức Object.values(object)
+-> Nhận tham số đầu vào là 1 object và return về 1 mảng chứa giá trị của object này.
+
+- 3. Phương thức Object.entries(obj)
+-> Nhận tham số đầu vào là 1 object và return về 1 mảng cha chứa bên trong là các mảng con ->là 
+các cặp key value tương ứng của object
+
+- 4. Phương thức Object.assign(target, ...source)
+-> Cho phép sao chép các thuộc tính của 1 hoặc nhiều object vào 1 object duy nhất.
+ * target, object cuối cùng sẽ được sao chép sáng
+ * source, object dùng để sao chép sang object target, nếu có nhiều object thì các nhau bằng dấu ,
+ ** Lưu ý phương thức này có sự ghi đè.
+
+- 5. Phương thức Object.freeze(obj)
+-> Tham số đầu vào là 1 object và phương thức này sẽ làm đóng băng object đó 
+(không thể thêm sửa xóa bất kỳ thuộc tính vào trong object này) -> dùng để đóng bằng object khi muốn toàn vẹn dữ liệu
+ * Chỉ đóng bằng object ngoài cùng mà không thể đóng bằng object con bên trong.
+
+- 6. Phương thức Object.seal(obj)
+-> Giống freeze không thêm không xóa nhưng vẫn cho phép sửa.
+
+3. Cách so sánh Object
+
+Sử dụng JSON.stringify(object) -> chuyển đổi object sang chuỗi. Có thể so sánh 2 object với nhau
+ * Chuyển đổi object thành chuỗi và so sánh 2 chuỗi với nhau
+ ** Lưu ý có 1 nhược điểm: Nếu thứ tự thuộc tính khác nhau thì khi so sánh 2 object đã chuyển về chuỗi sẽ không bằng nhau
+ -> Dù 2 object có cùng các thuộc tính và chỉ khác thứ tự các thuộc tính.
+
+Sử dụng thư viện lodash -> lodash.com
+
+sử dụng phương thức _.isEqual(value, other) trong thư viện lodash
+
+4. Pass by Value và Pass by Reference
+
+- Pass by value: Truyền theo giá trị (tham trị)
+-> Cách hoạt động
+- 1. Sao chép giá trị của biến
+- 2. Truyền bảo sao vào bên trong hàm
+   * Đặc điểm: Gán lại tham số trong hàm, không làm thay đổi biến ngoài hàm.
+
+
+- Pass by Reference: Truyền theo tham chiếu (tham chiếu)
+- Truyền trực tiếp tham chiếu của biến vào bên trong hàm.
+- ** Đặc điểm: Gán lại tham số trong hàm, ngay lập tức biến ngoài hàm cũng bị thay đổi.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

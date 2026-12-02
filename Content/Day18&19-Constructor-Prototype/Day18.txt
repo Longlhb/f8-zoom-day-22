@@ -1,0 +1,152 @@
+Buổi 18: Constructor Function và Prototype trong JavaScript
+Constructor Function (Hàm tạo)
+Định nghĩa
+Là một cách truyền thống trong JavaScript để tạo ra các object có cùng cấu trúc và hành vi
+Hoạt động như một "khuôn mẫu" để tạo ra nhiều instance tương tự
+Cú pháp
+function Person(name, age) {
+    this.name = name;
+    this.age = age;
+    this.greet = function() {
+        console.log(`Hello, I'm ${this.name}`);
+    };
+}
+
+// Tạo instance bằng từ khóa 'new'
+const person1 = new Person("Nam", 25);
+const person2 = new Person("Linh", 30);
+
+Đặc điểm
+Quy ước đặt tên
+Constructor function thường được viết hoa chữ cái đầu để phân biệt với function thường
+Từ khóa this
+Bên trong constructor, this tham chiếu đến object mới được tạo
+Từ khóa new
+Bắt buộc phải dùng new để tạo instance
+Nếu không dùng new, this sẽ tham chiếu đến global object (hoặc undefined trong strict mode)
+Cách hoạt động (khi dùng new)
+Khi gọi new Person(), JavaScript thực hiện:
+Tạo một object rỗng mới
+Gắn this vào object này
+Thực thi code trong constructor
+Trả về object đó (trừ khi constructor explicitly return một object khác)
+Built-in Constructor Functions (Hàm khởi tạo có sẵn)
+Định nghĩa
+Là các hàm được tích hợp sẵn trong ngôn ngữ
+Được sử dụng để tạo ra các đối tượng thuộc các kiểu dữ liệu cơ bản hoặc phức tạp
+Các constructor functions có sẵn
+Number, String, Boolean, Object, Array, Function,...
+Các kiểu dữ liệu bigint, symbol, null, undefined không có hàm tạo tương ứng
+Lưu ý quan trọng
+Các constructor như String, Number, Boolean tạo ra đối tượng (object), không phải giá trị nguyên thủy (primitive)
+Tránh sử dụng new String(), new Number()... trong các trường hợp không cần thiết vì:
+Chúng chậm hơn
+Có thể gây nhầm lẫn
+Ví dụ: new Boolean(false) vẫn là truthy khi kiểm tra với if
+Cách sử dụng phổ biến: Thường sử dụng literal notation (như {} thay cho new Object(), [] thay cho new Array()) vì chúng ngắn gọn và hiệu quả hơn
+Cơ chế Autoboxing
+Định nghĩa
+Là cơ chế tự động "đóng gói" các primitive values thành wrapper objects tạm thời khi bạn truy cập properties hoặc methods trên chúng
+Cơ chế hoạt động
+"Cố gắng" truy cập thuộc tính/phương thức trên kiểu nguyên thuỷ
+Tự động wrap object (Tạo một wrapper object tạm thời)
+Trả về kết quả
+Huỷ wrapper object tạm thời
+Ngoại lệ
+Symbol, BigInt dùng Object() để wrapped
+Ví dụ
+const sym = Symbol("test");
+// sym.description // Hoạt động, nhưng không phải autoboxing
+// Vì Symbol có sẵn property description
+
+const big = 123n;
+console.log(big.toString()); // "123" - hoạt động bình thường
+
+Prototype
+Định nghĩa
+Mỗi object trong JavaScript đều có một liên kết ẩn đến một object khác gọi là prototype
+Khi bạn truy cập một property/method mà object không có, JavaScript sẽ tìm kiếm trong prototype của nó
+Prototype Chain (Chuỗi nguyên mẫu)
+Định nghĩa
+Prototype Chain là chuỗi các đối tượng nguyên mẫu được liên kết với nhau thông qua [[Prototype]]
+Cách hoạt động
+Khi bạn truy cập một thuộc tính hoặc phương thức trên một đối tượng, JavaScript sẽ:
+Kiểm tra xem thuộc tính/phương thức đó có tồn tại trực tiếp trên đối tượng hay không
+Nếu không tìm thấy, JavaScript sẽ tiếp tục tìm trên prototype của đối tượng, rồi đến prototype của prototype, và cứ tiếp tục cho đến khi tìm thấy hoặc đến cuối chuỗi (thường là null)
+Nếu thuộc tính/phương thức không được tìm thấy ở bất kỳ đâu trong chuỗi, kết quả trả về là undefined
+Cấu trúc
+[Đối tượng] -> [Prototype của đối tượng] -> [Prototype của prototype] -> ... -> Object.prototype -> null
+
+Ví dụ và cách hoạt động
+function Person(name) {
+    this.name = name;
+}
+
+// Thêm phương thức vào prototype của Person
+Person.prototype.sayHello = function () {
+    return `Hello, I'm ${this.name}`;
+};
+
+const person1 = new Person("Alice");
+console.log(person1.sayHello()); // "Hello, I'm Alice"
+
+Giải thích:
+person1 là một đối tượng được tạo từ constructor Person
+Khi gọi person1.sayHello(), JavaScript không tìm thấy sayHello trực tiếp trên person1
+Nó tiếp tục tìm trong Person.prototype (prototype của person1), nơi phương thức sayHello được định nghĩa
+Nếu không tìm thấy trong Person.prototype, JavaScript sẽ tìm trong Object.prototype (vì Person.prototype kế thừa từ Object.prototype)
+Cuối chuỗi, nếu không tìm thấy, JavaScript sẽ dừng lại tại null
+Ứng dụng
+Kế thừa phương thức và thuộc tính
+Các phương thức như toString(), hasOwnProperty() có sẵn trên mọi đối tượng vì chúng được định nghĩa trong Object.prototype
+Ví dụ: arr.toString() hoạt động vì toString được kế thừa từ Object.prototype
+Tiết kiệm bộ nhớ
+Thay vì mỗi đối tượng lưu một bản sao của phương thức, các phương thức được lưu trong prototype và chia sẻ cho tất cả các đối tượng cùng loại
+Lưu ý quan trọng
+Shadowing
+Nếu một đối tượng có thuộc tính trùng tên với thuộc tính trong prototype, thuộc tính của đối tượng sẽ "che" (shadow) thuộc tính trong prototype
+function Person(name) {
+    this.name = name;
+}
+
+Person.prototype.sayHello = function () {
+    return `Hello, I'm ${this.name}`;
+};
+
+const person1 = new Person("Alice");
+person1.sayHello = function () {
+    return "Hi!";
+};
+
+console.log(person1.sayHello()); // "Hi!" (shadow phương thức trong prototype)
+
+Kết thúc chuỗi
+Chuỗi nguyên mẫu luôn kết thúc bằng Object.prototype, có [[Prototype]] là null
+Hiệu suất
+Truy cập sâu vào chuỗi nguyên mẫu có thể làm chậm hiệu suất, vì vậy cần thiết kế hợp lý
+Function Prototype
+Đặc điểm
+Mỗi hàm (trừ arrow function) sẽ được JS mặc định tạo một thuộc tính tên là "prototype"
+Object này sẽ có thuộc tính constructor tham chiếu về chính hàm tạo
+Sử dụng để object lấy ra constructor tạo ra nó
+Kế thừa
+Mỗi object được tạo ra bởi một constructor sẽ kế thừa lại Constructor.prototype
+Object literal sẽ kế thừa Object.prototype
+Object tạo bởi hàm tạo String sẽ kế thừa String.prototype, tương tự cho Number, Boolean
+String.prototype kế thừa Object.prototype, tương tự cho Number, Boolean,...
+proto
+Định nghĩa
+Là một thuộc tính đặc biệt (thường được gọi là getter/setter hoặc property accessor) của các đối tượng
+Dùng để truy cập hoặc thay đổi prototype (nguyên mẫu) của một đối tượng
+Tức là tham chiếu đến đối tượng [[Prototype]] trong Prototype Chain
+Thêm methods vào prototype
+Có thể thay đổi prototype của một đối tượng bằng cách gán giá trị mới cho __proto__
+Lưu ý: Điều này không nên làm trong mã thực tế
+Các phương pháp chuẩn
+Lấy prototype
+Dùng Object.getPrototypeOf(obj) thay vì obj.__proto__
+Thiết lập prototype
+Dùng Object.setPrototypeOf(obj, prototype) thay vì obj.__proto__ = ...
+Tạo đối tượng với prototype cụ thể
+Dùng Object.create(prototype) để tạo đối tượng với prototype được chỉ định
+Object.create(null) là một object thuần khiết, không có kế thừa
